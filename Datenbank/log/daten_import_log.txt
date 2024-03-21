@@ -1,69 +1,74 @@
-2024-03-19 23:24:24,252 - INFO - Verarbeite Datei: https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2023.csv
-2024-03-19 23:24:35,437 - INFO - CSV-Datei erfolgreich heruntergeladen.
-2024-03-19 23:50:11,286 - INFO - Verarbeite Datei: https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2023.csv
-2024-03-19 23:50:22,413 - INFO - CSV-Datei erfolgreich heruntergeladen.
-2024-03-19 23:59:28,646 - INFO - Verarbeite Datei: https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2023.csv
-2024-03-19 23:59:41,174 - INFO - CSV-Datei erfolgreich heruntergeladen.
-2024-03-20 00:02:42,040 - INFO - Verarbeite Datei: https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2023.csv
-2024-03-20 00:02:52,276 - INFO - CSV-Datei erfolgreich heruntergeladen.
-2024-03-20 00:08:17,215 - INFO - Verarbeite Datei: https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2023.csv
-2024-03-20 00:08:30,129 - INFO - Verarbeite Datei: https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2023.csv
-2024-03-20 00:08:41,058 - INFO - CSV-Datei erfolgreich heruntergeladen.
-2024-03-20 00:10:08,220 - INFO - Verarbeite Datei: https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2023.csv
-2024-03-20 00:10:18,683 - INFO - CSV-Datei erfolgreich heruntergeladen.
-2024-03-20 00:13:03,656 - INFO - Verarbeite Datei: https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2023.csv
-2024-03-20 00:13:13,204 - INFO - CSV-Datei erfolgreich heruntergeladen.
-2024-03-20 00:15:22,480 - INFO - Verarbeite Datei: https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2023.csv
-2024-03-20 00:15:38,353 - INFO - CSV-Datei erfolgreich heruntergeladen.
-2024-03-20 00:16:44,172 - INFO - Verarbeite Datei: https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2023.csv
-2024-03-20 00:16:54,900 - INFO - CSV-Datei erfolgreich heruntergeladen.
-2024-03-20 00:18:24,679 - INFO - Verarbeite Datei: https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2023.csv
-2024-03-20 00:18:36,494 - INFO - CSV-Datei erfolgreich heruntergeladen.
-2024-03-20 00:22:07,001 - INFO - Verarbeite Datei: https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2023.csv
-2024-03-20 00:22:18,007 - INFO - CSV-Datei erfolgreich heruntergeladen.
-2024-03-20 00:36:04,338 - INFO - Verarbeite Datei: https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2023.csv
-2024-03-20 00:36:14,982 - INFO - CSV-Datei erfolgreich heruntergeladen.
-2024-03-20 00:43:41,718 - INFO - Verarbeite Datei: https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2023.csv
-2024-03-20 00:43:53,083 - INFO - CSV-Datei erfolgreich heruntergeladen.
-2024-03-20 00:53:44,682 - INFO - Verarbeite Datei: https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2023.csv
-2024-03-20 00:53:55,937 - INFO - CSV-Datei erfolgreich heruntergeladen.
-2024-03-20 00:54:17,270 - INFO - Verarbeite Datei: https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2023.csv
-2024-03-20 00:54:29,332 - INFO - CSV-Datei erfolgreich heruntergeladen.
-2024-03-20 08:57:30,296 - INFO - Verarbeite Datei: https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2023.csv
-2024-03-20 08:57:45,737 - INFO - CSV-Datei erfolgreich heruntergeladen.
-2024-03-20 09:17:51,468 - INFO - Verarbeite Datei: https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2023.csv
-2024-03-20 09:18:01,478 - INFO - CSV-Datei erfolgreich heruntergeladen.
-2024-03-20 09:23:06,462 - INFO - Daten in DB geladen
-2024-03-20 09:23:06,462 - INFO - Verarbeite Datei: https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2022.csv
-2024-03-20 09:23:18,274 - INFO - CSV-Datei erfolgreich heruntergeladen.
-2024-03-20 09:29:03,040 - INFO - Daten in DB geladen
-2024-03-20 09:29:03,041 - INFO - Verarbeite Datei: https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2021.csv
-2024-03-20 09:29:13,863 - INFO - CSV-Datei erfolgreich heruntergeladen.
-2024-03-20 09:34:54,842 - INFO - Daten in DB geladen
-2024-03-20 09:34:54,842 - INFO - Verarbeite Datei: https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2020.csv
-2024-03-20 09:35:09,193 - INFO - CSV-Datei erfolgreich heruntergeladen.
-2024-03-20 09:40:49,682 - INFO - Daten in DB geladen
-2024-03-20 09:40:49,682 - INFO - Verarbeite Datei: https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2019.csv
-2024-03-20 09:41:01,674 - INFO - CSV-Datei erfolgreich heruntergeladen.
-2024-03-20 09:46:40,588 - INFO - Daten in DB geladen
-2024-03-20 09:46:40,588 - INFO - Verarbeite Datei: https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2018.csv
-2024-03-20 09:46:57,523 - INFO - CSV-Datei erfolgreich heruntergeladen.
-2024-03-20 09:52:40,338 - INFO - Daten in DB geladen
-2024-03-20 09:52:40,338 - INFO - Verarbeite Datei: https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2017.csv
-2024-03-20 09:52:51,013 - INFO - CSV-Datei erfolgreich heruntergeladen.
-2024-03-20 09:58:08,454 - INFO - Daten in DB geladen
-2024-03-20 09:58:08,454 - INFO - Verarbeite Datei: https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2016.csv
-2024-03-20 09:58:20,147 - INFO - CSV-Datei erfolgreich heruntergeladen.
-2024-03-20 10:03:47,134 - INFO - Daten in DB geladen
-2024-03-20 10:03:47,134 - INFO - Verarbeite Datei: https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2015.csv
-2024-03-20 10:03:58,834 - INFO - CSV-Datei erfolgreich heruntergeladen.
-2024-03-20 10:09:22,390 - INFO - Daten in DB geladen
-2024-03-20 10:09:22,390 - INFO - Verarbeite Datei: https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2014.csv
-2024-03-20 10:09:31,536 - INFO - CSV-Datei erfolgreich heruntergeladen.
-2024-03-20 10:14:36,718 - INFO - Daten in DB geladen
-2024-03-20 10:14:36,718 - INFO - Verarbeite Datei: https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2013.csv
-2024-03-20 10:14:48,245 - INFO - CSV-Datei erfolgreich heruntergeladen.
-2024-03-20 10:19:44,678 - INFO - Daten in DB geladen
-2024-03-20 10:19:44,678 - INFO - Verarbeite Datei: https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2012.csv
-2024-03-20 10:19:57,844 - INFO - CSV-Datei erfolgreich heruntergeladen.
-2024-03-20 10:24:57,778 - INFO - Daten in DB geladen
+2024-03-21 20:41:41,639 - INFO - Verarbeite Datei: https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2023.csv
+2024-03-21 20:41:56,451 - INFO - CSV-Datei erfolgreich heruntergeladen.
+2024-03-21 20:46:43,740 - INFO - Datei in DB geladen
+2024-03-21 20:46:43,741 - INFO - Verarbeite Datei: https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2022.csv
+2024-03-21 20:46:56,181 - INFO - CSV-Datei erfolgreich heruntergeladen.
+2024-03-21 20:51:46,343 - INFO - Datei in DB geladen
+2024-03-21 20:51:46,343 - INFO - Verarbeite Datei: https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2021.csv
+2024-03-21 20:52:01,225 - INFO - CSV-Datei erfolgreich heruntergeladen.
+2024-03-21 20:56:50,874 - INFO - Datei in DB geladen
+2024-03-21 20:56:50,874 - INFO - Verarbeite Datei: https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2020.csv
+2024-03-21 20:57:06,617 - INFO - CSV-Datei erfolgreich heruntergeladen.
+2024-03-21 21:01:55,469 - INFO - Datei in DB geladen
+2024-03-21 21:01:55,470 - INFO - Verarbeite Datei: https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2019.csv
+2024-03-21 21:02:10,990 - INFO - CSV-Datei erfolgreich heruntergeladen.
+2024-03-21 21:06:57,367 - INFO - Datei in DB geladen
+2024-03-21 21:06:57,368 - INFO - Verarbeite Datei: https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2018.csv
+2024-03-21 21:07:11,160 - INFO - CSV-Datei erfolgreich heruntergeladen.
+2024-03-21 21:11:59,613 - INFO - Datei in DB geladen
+2024-03-21 21:11:59,614 - INFO - Verarbeite Datei: https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2017.csv
+2024-03-21 21:12:13,134 - INFO - CSV-Datei erfolgreich heruntergeladen.
+2024-03-21 21:16:39,294 - INFO - Datei in DB geladen
+2024-03-21 21:16:39,294 - INFO - Verarbeite Datei: https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2016.csv
+2024-03-21 21:16:52,958 - INFO - CSV-Datei erfolgreich heruntergeladen.
+2024-03-21 21:21:23,976 - INFO - Datei in DB geladen
+2024-03-21 21:21:23,976 - INFO - Verarbeite Datei: https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2015.csv
+2024-03-21 21:21:35,993 - INFO - CSV-Datei erfolgreich heruntergeladen.
+2024-03-21 21:26:05,894 - INFO - Datei in DB geladen
+2024-03-21 21:26:05,894 - INFO - Verarbeite Datei: https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2014.csv
+2024-03-21 21:26:18,036 - INFO - CSV-Datei erfolgreich heruntergeladen.
+2024-03-21 21:30:33,444 - INFO - Datei in DB geladen
+2024-03-21 21:30:33,444 - INFO - Verarbeite Datei: https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2013.csv
+2024-03-21 21:30:46,993 - INFO - CSV-Datei erfolgreich heruntergeladen.
+2024-03-21 21:34:56,359 - INFO - Datei in DB geladen
+2024-03-21 21:34:56,359 - INFO - Verarbeite Datei: https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2012.csv
+2024-03-21 21:35:07,973 - INFO - CSV-Datei erfolgreich heruntergeladen.
+2024-03-21 21:39:48,622 - INFO - Datei in DB geladen
+2024-03-21 21:39:50,460 - INFO - Datei erfolgreich heruntergeladen: /Users/larsschneckenburger/GitHub/Repository/DS-PM4-FS24/Datenbank/temp/metadaten.json
+2024-03-21 21:39:50,461 - INFO - Verarbeite Datei: https://data.stadt-zuerich.ch/dataset/ugz_meteodaten_stundenmittelwerte/download/ugz_ogd_meteo_h1_2023.csv
+2024-03-21 21:39:52,522 - INFO - Datei erfolgreich heruntergeladen: /Users/larsschneckenburger/GitHub/Repository/DS-PM4-FS24/Datenbank/temp/ugz_ogd_meteo_h1_2023.csv
+2024-03-21 21:41:30,527 - INFO - Datei in DB geladen
+2024-03-21 21:41:30,527 - INFO - Verarbeite Datei: https://data.stadt-zuerich.ch/dataset/ugz_meteodaten_stundenmittelwerte/download/ugz_ogd_meteo_h1_2022.csv
+2024-03-21 21:41:32,220 - INFO - Datei erfolgreich heruntergeladen: /Users/larsschneckenburger/GitHub/Repository/DS-PM4-FS24/Datenbank/temp/ugz_ogd_meteo_h1_2022.csv
+2024-03-21 21:49:23,690 - INFO - Datei in DB geladen
+2024-03-21 21:49:23,690 - INFO - Verarbeite Datei: https://data.stadt-zuerich.ch/dataset/ugz_meteodaten_stundenmittelwerte/download/ugz_ogd_meteo_h1_2021.csv
+2024-03-21 21:49:25,090 - INFO - Datei erfolgreich heruntergeladen: /Users/larsschneckenburger/GitHub/Repository/DS-PM4-FS24/Datenbank/temp/ugz_ogd_meteo_h1_2021.csv
+2024-03-21 21:49:56,670 - INFO - Datei in DB geladen
+2024-03-21 21:49:56,670 - INFO - Verarbeite Datei: https://data.stadt-zuerich.ch/dataset/ugz_meteodaten_stundenmittelwerte/download/ugz_ogd_meteo_h1_2020.csv
+2024-03-21 21:49:58,479 - INFO - Datei erfolgreich heruntergeladen: /Users/larsschneckenburger/GitHub/Repository/DS-PM4-FS24/Datenbank/temp/ugz_ogd_meteo_h1_2020.csv
+2024-03-21 21:51:24,251 - INFO - Datei in DB geladen
+2024-03-21 21:51:24,251 - INFO - Verarbeite Datei: https://data.stadt-zuerich.ch/dataset/ugz_meteodaten_stundenmittelwerte/download/ugz_ogd_meteo_h1_2019.csv
+2024-03-21 21:51:29,235 - INFO - Datei erfolgreich heruntergeladen: /Users/larsschneckenburger/GitHub/Repository/DS-PM4-FS24/Datenbank/temp/ugz_ogd_meteo_h1_2019.csv
+2024-03-21 21:53:44,901 - INFO - Datei in DB geladen
+2024-03-21 21:53:44,901 - INFO - Verarbeite Datei: https://data.stadt-zuerich.ch/dataset/ugz_meteodaten_stundenmittelwerte/download/ugz_ogd_meteo_h1_2018.csv
+2024-03-21 21:53:46,232 - INFO - Datei erfolgreich heruntergeladen: /Users/larsschneckenburger/GitHub/Repository/DS-PM4-FS24/Datenbank/temp/ugz_ogd_meteo_h1_2018.csv
+2024-03-21 21:54:14,282 - INFO - Datei in DB geladen
+2024-03-21 21:54:14,283 - INFO - Verarbeite Datei: https://data.stadt-zuerich.ch/dataset/ugz_meteodaten_stundenmittelwerte/download/ugz_ogd_meteo_h1_2017.csv
+2024-03-21 21:54:15,741 - INFO - Datei erfolgreich heruntergeladen: /Users/larsschneckenburger/GitHub/Repository/DS-PM4-FS24/Datenbank/temp/ugz_ogd_meteo_h1_2017.csv
+2024-03-21 21:55:08,134 - INFO - Datei in DB geladen
+2024-03-21 21:55:08,134 - INFO - Verarbeite Datei: https://data.stadt-zuerich.ch/dataset/ugz_meteodaten_stundenmittelwerte/download/ugz_ogd_meteo_h1_2016.csv
+2024-03-21 21:55:10,940 - INFO - Datei erfolgreich heruntergeladen: /Users/larsschneckenburger/GitHub/Repository/DS-PM4-FS24/Datenbank/temp/ugz_ogd_meteo_h1_2016.csv
+2024-03-21 21:55:41,188 - INFO - Datei in DB geladen
+2024-03-21 21:55:41,188 - INFO - Verarbeite Datei: https://data.stadt-zuerich.ch/dataset/ugz_meteodaten_stundenmittelwerte/download/ugz_ogd_meteo_h1_2015.csv
+2024-03-21 21:55:42,720 - INFO - Datei erfolgreich heruntergeladen: /Users/larsschneckenburger/GitHub/Repository/DS-PM4-FS24/Datenbank/temp/ugz_ogd_meteo_h1_2015.csv
+2024-03-21 21:56:11,050 - INFO - Datei in DB geladen
+2024-03-21 21:56:11,050 - INFO - Verarbeite Datei: https://data.stadt-zuerich.ch/dataset/ugz_meteodaten_stundenmittelwerte/download/ugz_ogd_meteo_h1_2014.csv
+2024-03-21 21:56:12,778 - INFO - Datei erfolgreich heruntergeladen: /Users/larsschneckenburger/GitHub/Repository/DS-PM4-FS24/Datenbank/temp/ugz_ogd_meteo_h1_2014.csv
+2024-03-21 21:56:38,479 - INFO - Datei in DB geladen
+2024-03-21 21:56:38,479 - INFO - Verarbeite Datei: https://data.stadt-zuerich.ch/dataset/ugz_meteodaten_stundenmittelwerte/download/ugz_ogd_meteo_h1_2013.csv
+2024-03-21 21:56:39,797 - INFO - Datei erfolgreich heruntergeladen: /Users/larsschneckenburger/GitHub/Repository/DS-PM4-FS24/Datenbank/temp/ugz_ogd_meteo_h1_2013.csv
+2024-03-21 21:57:01,187 - INFO - Datei in DB geladen
+2024-03-21 21:57:01,187 - INFO - Verarbeite Datei: https://data.stadt-zuerich.ch/dataset/ugz_meteodaten_stundenmittelwerte/download/ugz_ogd_meteo_h1_2012.csv
+2024-03-21 21:57:02,917 - INFO - Datei erfolgreich heruntergeladen: /Users/larsschneckenburger/GitHub/Repository/DS-PM4-FS24/Datenbank/temp/ugz_ogd_meteo_h1_2012.csv
+2024-03-21 21:57:28,139 - INFO - Datei in DB geladen
+2024-03-21 21:57:28,140 - INFO - Metadaten und temporäre CSV-Dateien wurden verarbeitet und gelöscht.
