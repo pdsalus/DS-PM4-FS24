@@ -72,7 +72,7 @@ class Umweltdaten(db.Entity):
     Parameter = Required(str)
     Intervall = Required(str)
     Einheit = Required(str)
-    Wert = Required(float)
+    Wert = Optional(float)
     Status = Required(str)
     Standort = Required(Standorte)  # Fremdschlüssel, verweist auf Standorte
 
