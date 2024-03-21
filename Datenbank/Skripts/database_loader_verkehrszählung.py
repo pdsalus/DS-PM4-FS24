@@ -6,10 +6,6 @@ Created on Tue Mar 19 21:50:25 2024
 @author: larsschneckenburger
 """
 
-# TODO
-# Standortname ist noch unbekannt
-# get_next_standort_id noch fehlerhaft
-
 import requests
 import os
 import pandas as pd
