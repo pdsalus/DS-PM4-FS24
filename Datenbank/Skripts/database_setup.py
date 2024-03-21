@@ -72,6 +72,7 @@ class Messungen(db.Entity):
     Intervall = Required(str)
     Einheit = Required(str)
     Wert = Required(float)
+    Status = Required(str)
     Standort = Required(Standorte)  # Fremdschlüssel, verweist auf Standorte
 
 class Ereignisse(db.Entity):
