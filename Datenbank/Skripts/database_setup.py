@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Initialisierung Datenbank
+Datenbank Setup
 
 
 Created on Tue Mar 19 21:09:00 2024
@@ -27,14 +27,21 @@ class Standorte(db.Entity):
     StandortID = PrimaryKey(str)  # Primärschlüssel
     StandortName = Required(str)
     Strasse = Required(str)
-    HNr = Optional(str)
+    HNr = Required(str)
     EKoord = Required(float)
     NKoord = Required(float)
     Messobjekt = Required(str)
+    Messstellen = Set('Messstellen')
+    Umweltdaten = Set('Umweltdaten')
 
 class Messgruppe(db.Entity):
     Knummer = PrimaryKey(str)  # Primärschlüssel
     Kname = Required(str)
+    Messstellen = Set('Messstellen')  # Set von Messstellen
+
+class Zählstellen(db.Entity):
+    ZSID = PrimaryKey(str)  # Primärschlüssel
+    ZSName = Required(str)
     Messstellen = Set('Messstellen')  # Set von Messstellen
 
 class Messstellen(db.Entity):
@@ -49,12 +56,8 @@ class Messstellen(db.Entity):
     D4ID = Optional(str)
     Standort = Required(Standorte)  # Fremdschlüssel, verweist auf Standorte
     Messgruppe = Required(Messgruppe)  # Fremdschlüssel, verweist auf Messgruppe
+    Zählstellen = Required(Zählstellen)  # Fremdschlüssel, verweist auf Zählstelle
     Verkehrszählungen = Set('Verkehrszählungen')  # Set von Verkehrszählungen
-
-class Zählstellen(db.Entity):
-    ZSID = PrimaryKey(str)  # Primärschlüssel
-    ZSName = Required(str)
-    Messstellen = Set(Messstellen)  # Set von Messstellen
 
 class Verkehrszählungen(db.Entity):
     MessungID = PrimaryKey(str)  # Primärschlüssel
@@ -64,7 +67,7 @@ class Verkehrszählungen(db.Entity):
     AnzFahrzeugeStatus = Required(str)
     Messstelle = Required(Messstellen)  # Fremdschlüssel, verweist auf Messstellen
 
-class Messungen(db.Entity):
+class Umweltdaten(db.Entity):
     MessungID = PrimaryKey(str)  # Primärschlüssel
     Datum = Required(datetime)
     Parameter = Required(str)
