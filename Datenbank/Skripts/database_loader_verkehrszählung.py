@@ -8,9 +8,7 @@ Created on Tue Mar 19 21:50:25 2024
 
 # TODO
 # Standortname ist noch unbekannt
-# get_next_standort_id könnte man einfacher machen
-# manchmal Problem Reloader
-# hoehe in Table nicht aktiv
+# get_next_standort_id noch fehlerhaft
 
 import requests
 import os
@@ -21,10 +19,8 @@ import logging
 
 from database_setup import *
 
-# Basispfad zum Repository
+# Konfiguration
 repo_base_path = "/Users/larsschneckenburger/GitHub/Repository/DS-PM4-FS24/"
-
-# Konfiguriere die Pfade für spezifische Dateien basierend auf dem Repositorypfad
 temp_csv_dir = os.path.join(repo_base_path, "Datenbank", "temp")
 log_file_path = os.path.join(repo_base_path, "Datenbank", "log", "daten_import_log.txt")
 db_file_path = os.path.join(repo_base_path, 'Datenbank', 'DB_PM4.db')
@@ -32,27 +28,27 @@ db_file_path = os.path.join(repo_base_path, 'Datenbank', 'DB_PM4.db')
 # Stelle sicher, dass der temporäre Ordner existiert
 os.makedirs(temp_csv_dir, exist_ok=True)
 
-# Datenbank binden und Mapping generieren
-bind_and_generate_mapping(db_file_path)
-
-# Konfiguriere das Logging
+# Logging konfigurieren
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s', filename=log_file_path, filemode='a')
 logger = logging.getLogger()
+
+# Datenbank binden und Mapping generieren
+bind_and_generate_mapping(db_file_path)
 
 # Liste der CSV-Datei-URLs
 csv_urls = [
     "https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2023.csv",
-    #"https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2022.csv",
-    #"https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2021.csv",
-    #"https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2020.csv",
-    #"https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2019.csv",
-    #"https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2018.csv",
-    #"https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2017.csv",
-    #"https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2016.csv",
-    #"https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2015.csv",
-    #"https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2014.csv",
-    #"https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2013.csv",
-    #"https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2012.csv",
+    "https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2022.csv",
+    "https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2021.csv",
+    "https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2020.csv",
+    "https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2019.csv",
+    "https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2018.csv",
+    "https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2017.csv",
+    "https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2016.csv",
+    "https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2015.csv",
+    "https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2014.csv",
+    "https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2013.csv",
+    "https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2012.csv",
 ]
 
 
@@ -61,9 +57,13 @@ csv_urls = [
 def process_csv(url):
     temp_csv_path = os.path.join(temp_csv_dir, os.path.basename(url))
     # CSV herunterladen
+    print(f"\nDownload {temp_csv_path}")
     download_csv(url, temp_csv_path)
+    print("Download completed")
     # Daten in die DB laden
+    print("Load Data to DB")
     load_data_to_db(temp_csv_path)
+    print("Data in DB")
     # Temporäre Datei löschen
     os.remove(temp_csv_path)
 
@@ -153,6 +153,7 @@ def main():
     for csv_url in csv_urls:
         logger.info(f"Verarbeite Datei: {csv_url}")
         process_csv(csv_url)
+        logger.info("Daten in DB geladen")
 
 if __name__ == "__main__":
     main()

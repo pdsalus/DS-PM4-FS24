@@ -29,3 +29,41 @@
 2024-03-20 00:53:55,937 - INFO - CSV-Datei erfolgreich heruntergeladen.
 2024-03-20 00:54:17,270 - INFO - Verarbeite Datei: https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2023.csv
 2024-03-20 00:54:29,332 - INFO - CSV-Datei erfolgreich heruntergeladen.
+2024-03-20 08:57:30,296 - INFO - Verarbeite Datei: https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2023.csv
+2024-03-20 08:57:45,737 - INFO - CSV-Datei erfolgreich heruntergeladen.
+2024-03-20 09:17:51,468 - INFO - Verarbeite Datei: https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2023.csv
+2024-03-20 09:18:01,478 - INFO - CSV-Datei erfolgreich heruntergeladen.
+2024-03-20 09:23:06,462 - INFO - Daten in DB geladen
+2024-03-20 09:23:06,462 - INFO - Verarbeite Datei: https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2022.csv
+2024-03-20 09:23:18,274 - INFO - CSV-Datei erfolgreich heruntergeladen.
+2024-03-20 09:29:03,040 - INFO - Daten in DB geladen
+2024-03-20 09:29:03,041 - INFO - Verarbeite Datei: https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2021.csv
+2024-03-20 09:29:13,863 - INFO - CSV-Datei erfolgreich heruntergeladen.
+2024-03-20 09:34:54,842 - INFO - Daten in DB geladen
+2024-03-20 09:34:54,842 - INFO - Verarbeite Datei: https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2020.csv
+2024-03-20 09:35:09,193 - INFO - CSV-Datei erfolgreich heruntergeladen.
+2024-03-20 09:40:49,682 - INFO - Daten in DB geladen
+2024-03-20 09:40:49,682 - INFO - Verarbeite Datei: https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2019.csv
+2024-03-20 09:41:01,674 - INFO - CSV-Datei erfolgreich heruntergeladen.
+2024-03-20 09:46:40,588 - INFO - Daten in DB geladen
+2024-03-20 09:46:40,588 - INFO - Verarbeite Datei: https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2018.csv
+2024-03-20 09:46:57,523 - INFO - CSV-Datei erfolgreich heruntergeladen.
+2024-03-20 09:52:40,338 - INFO - Daten in DB geladen
+2024-03-20 09:52:40,338 - INFO - Verarbeite Datei: https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2017.csv
+2024-03-20 09:52:51,013 - INFO - CSV-Datei erfolgreich heruntergeladen.
+2024-03-20 09:58:08,454 - INFO - Daten in DB geladen
+2024-03-20 09:58:08,454 - INFO - Verarbeite Datei: https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2016.csv
+2024-03-20 09:58:20,147 - INFO - CSV-Datei erfolgreich heruntergeladen.
+2024-03-20 10:03:47,134 - INFO - Daten in DB geladen
+2024-03-20 10:03:47,134 - INFO - Verarbeite Datei: https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2015.csv
+2024-03-20 10:03:58,834 - INFO - CSV-Datei erfolgreich heruntergeladen.
+2024-03-20 10:09:22,390 - INFO - Daten in DB geladen
+2024-03-20 10:09:22,390 - INFO - Verarbeite Datei: https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2014.csv
+2024-03-20 10:09:31,536 - INFO - CSV-Datei erfolgreich heruntergeladen.
+2024-03-20 10:14:36,718 - INFO - Daten in DB geladen
+2024-03-20 10:14:36,718 - INFO - Verarbeite Datei: https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2013.csv
+2024-03-20 10:14:48,245 - INFO - CSV-Datei erfolgreich heruntergeladen.
+2024-03-20 10:19:44,678 - INFO - Daten in DB geladen
+2024-03-20 10:19:44,678 - INFO - Verarbeite Datei: https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2012.csv
+2024-03-20 10:19:57,844 - INFO - CSV-Datei erfolgreich heruntergeladen.
+2024-03-20 10:24:57,778 - INFO - Daten in DB geladen
