@@ -6,12 +6,9 @@ Created on Tue Mar 19 21:50:25 2024
 @author: larsschneckenburger
 """
 
-# TODO
-# Standortname ist noch unbekannt
-# get_next_standort_id noch fehlerhaft
-
 import requests
 import os
+import json
 import pandas as pd
 from pony.orm import db_session, commit
 from datetime import datetime
@@ -21,12 +18,12 @@ from database_setup import *
 
 # Konfiguration
 repo_base_path = "/Users/larsschneckenburger/GitHub/Repository/DS-PM4-FS24/"
-temp_csv_dir = os.path.join(repo_base_path, "Datenbank", "temp")
+temp_dir = os.path.join(repo_base_path, "Datenbank", "temp")
 log_file_path = os.path.join(repo_base_path, "Datenbank", "log", "daten_import_log.txt")
 db_file_path = os.path.join(repo_base_path, 'Datenbank', 'DB_PM4.db')
 
 # Stelle sicher, dass der temporäre Ordner existiert
-os.makedirs(temp_csv_dir, exist_ok=True)
+os.makedirs(temp_dir, exist_ok=True)
 
 # Logging konfigurieren
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s', filename=log_file_path, filemode='a')
@@ -38,75 +35,105 @@ bind_and_generate_mapping(db_file_path)
 # Liste der CSV-Datei-URLs
 csv_urls = [
     "https://data.stadt-zuerich.ch/dataset/ugz_meteodaten_stundenmittelwerte/download/ugz_ogd_meteo_h1_2023.csv",
-    #"https://data.stadt-zuerich.ch/dataset/ugz_meteodaten_stundenmittelwerte/download/ugz_ogd_meteo_h1_2022.csv",
-    #"https://data.stadt-zuerich.ch/dataset/ugz_meteodaten_stundenmittelwerte/download/ugz_ogd_meteo_h1_2021.csv",
-    #"https://data.stadt-zuerich.ch/dataset/ugz_meteodaten_stundenmittelwerte/download/ugz_ogd_meteo_h1_2020.csv",
-    #"https://data.stadt-zuerich.ch/dataset/ugz_meteodaten_stundenmittelwerte/download/ugz_ogd_meteo_h1_2019.csv",
-    #"https://data.stadt-zuerich.ch/dataset/ugz_meteodaten_stundenmittelwerte/download/ugz_ogd_meteo_h1_2018.csv",
-    #"https://data.stadt-zuerich.ch/dataset/ugz_meteodaten_stundenmittelwerte/download/ugz_ogd_meteo_h1_2017.csv",
-    #"https://data.stadt-zuerich.ch/dataset/ugz_meteodaten_stundenmittelwerte/download/ugz_ogd_meteo_h1_2016.csv",
-    #"https://data.stadt-zuerich.ch/dataset/ugz_meteodaten_stundenmittelwerte/download/ugz_ogd_meteo_h1_2015.csv",
-    #"https://data.stadt-zuerich.ch/dataset/ugz_meteodaten_stundenmittelwerte/download/ugz_ogd_meteo_h1_2014.csv",
-    #"https://data.stadt-zuerich.ch/dataset/ugz_meteodaten_stundenmittelwerte/download/ugz_ogd_meteo_h1_2013.csv",
-    #"https://data.stadt-zuerich.ch/dataset/ugz_meteodaten_stundenmittelwerte/download/ugz_ogd_meteo_h1_2012.csv",
+    "https://data.stadt-zuerich.ch/dataset/ugz_meteodaten_stundenmittelwerte/download/ugz_ogd_meteo_h1_2022.csv",
+    "https://data.stadt-zuerich.ch/dataset/ugz_meteodaten_stundenmittelwerte/download/ugz_ogd_meteo_h1_2021.csv",
+    "https://data.stadt-zuerich.ch/dataset/ugz_meteodaten_stundenmittelwerte/download/ugz_ogd_meteo_h1_2020.csv",
+    "https://data.stadt-zuerich.ch/dataset/ugz_meteodaten_stundenmittelwerte/download/ugz_ogd_meteo_h1_2019.csv",
+    "https://data.stadt-zuerich.ch/dataset/ugz_meteodaten_stundenmittelwerte/download/ugz_ogd_meteo_h1_2018.csv",
+    "https://data.stadt-zuerich.ch/dataset/ugz_meteodaten_stundenmittelwerte/download/ugz_ogd_meteo_h1_2017.csv",
+    "https://data.stadt-zuerich.ch/dataset/ugz_meteodaten_stundenmittelwerte/download/ugz_ogd_meteo_h1_2016.csv",
+    "https://data.stadt-zuerich.ch/dataset/ugz_meteodaten_stundenmittelwerte/download/ugz_ogd_meteo_h1_2015.csv",
+    "https://data.stadt-zuerich.ch/dataset/ugz_meteodaten_stundenmittelwerte/download/ugz_ogd_meteo_h1_2014.csv",
+    "https://data.stadt-zuerich.ch/dataset/ugz_meteodaten_stundenmittelwerte/download/ugz_ogd_meteo_h1_2013.csv",
+    "https://data.stadt-zuerich.ch/dataset/ugz_meteodaten_stundenmittelwerte/download/ugz_ogd_meteo_h1_2012.csv",
 
 ]
 
+# Json Datei mit Metadaten zu Standorten
+json_url = "https://data.stadt-zuerich.ch/dataset/ugz_meteodaten_stundenmittelwerte/download/uzg_ogd_metadaten.json"
 
-
-# Funktion, um die CSV-Datei herunterzuladen und in die Datenbank zu laden
-def process_csv(url):
-    temp_csv_path = os.path.join(temp_csv_dir, os.path.basename(url))
-    # CSV herunterladen
-    print(f"\nDownload {temp_csv_path}")
-    download_csv(url, temp_csv_path)
-    print("Download completed")
-    # Daten in die DB laden
-    print("Load Data to DB")
-    load_data_to_db(temp_csv_path)
-    print("Data in DB")
-    # Temporäre Datei löschen
-    os.remove(temp_csv_path)
-
-# Funktion, um die CSV-Datei herunterzuladen
-def download_csv(url, path):
+def download_file(url, path):
     response = requests.get(url)
     if response.status_code == 200:
         with open(path, 'wb') as f:
             f.write(response.content)
-        logger.info("CSV-Datei erfolgreich heruntergeladen.")
+        logger.info(f"Datei erfolgreich heruntergeladen: {path}")
     else:
-        logger.error("Fehler beim Herunterladen der CSV-Datei. Statuscode: {}".format(response.status_code))
+        logger.error(f"Fehler beim Herunterladen der Datei. URL: {url}, Statuscode: {response.status_code}")
 
 
-def get_next_standort_id():
-    with db_session:
-        # Finde die höchste aktuelle StandortID in der Datenbank
-        max_id = select(s.StandortID for s in Standorte).max()
-        
-        if max_id is not None:
-            # Extrahiere die Zahl aus der StandortID und inkrementiere sie
-            next_id_num = int(max_id.split('_')[1]) + 1
-        else:
-            # Wenn keine StandortID vorhanden ist, beginne mit 1
-            next_id_num = 1
-            
-        # Erstelle die neue StandortID
-        new_id = f"Standort_{next_id_num}"
-        return new_id
+def split_adresse(adresse):
+    # Teile die Adresse am Komma
+    vorderer_teil = adresse.split(',')[0]
+    # Versuche, die Straße und die Hausnummer zu trennen
+    teile = vorderer_teil.rsplit(' ', 1)
+    if len(teile) == 2:
+        strasse, hnr = teile
+    else:
+        strasse = vorderer_teil
+        hnr = ''  # Keine Hausnummer vorhanden
+    return strasse, hnr
 
-# Funktion, um Daten aus der CSV-Datei in die Datenbank zu laden
-def load_data_to_db(csv_file):
-    df = pd.read_csv(csv_file)
+def load_standorte_from_json(json_file_path):
+    with open(json_file_path, 'r') as file:
+        data = json.load(file)
+    
+    standorte_dict = {}
+    
+    # Zugriff auf das Array "Standorte" in der JSON-Daten
+    for standort in data['Standorte']:
+        standort_id = standort['ID']
+        name = standort['Name']
+        strasse, hnr = split_adresse(standort['Adresse'])
+        ekoord = standort['Koordinaten_LV95_X']
+        nkoord = standort['Koordinaten_LV95_Y']
 
+        standorte_dict[standort_id] = {
+            'StandortName': name,
+            'Strasse': strasse,
+            'HNr': hnr,
+            'EKoord': ekoord,
+            'NKoord': nkoord,
+            'Messobjekt': 'Umwelt'
+        }
+    return standorte_dict
+
+
+def process_csv(url, standorte_dict):
+    temp_csv_path = os.path.join(temp_dir, os.path.basename(url))
+    download_file(url, temp_csv_path)
+
+    df = pd.read_csv(temp_csv_path)
+    
     with db_session:
         for index, row in df.iterrows():
-            standort = Standorte.get(StandortName=row['Standort']) or Standorte(StandortName=row['Standort'])
-            
-            # Erstelle einen eindeutigen MessungID
-            messung_id = "{}_{}_{}".format(row['Standort'], row['Parameter'], datetime.strptime(row['Datum'], '%Y-%m-%dT%H:%M%z').strftime("%Y%m%d%H%M"))
+            standort_text = row['Standort']
 
-            Messungen(
+            # Extrahiere Standortdaten aus dem Dictionary
+            standort_info = standorte_dict[standort_text]
+            name = standort_info['StandortName']
+            strasse, hnr = standort_info['Strasse'], standort_info['HNr']
+            ekoord, nkoord = standort_info['EKoord'], standort_info['NKoord']
+
+            # Generiere StandortID aus Koordinaten
+            standort_id = "{}_{}".format(ekoord, nkoord)
+
+            # Finde oder erstelle den Standort
+            standort = Standorte.get(StandortID=standort_id) or Standorte(
+                StandortID=standort_id,
+                StandortName=name,
+                Strasse=strasse,
+                HNr=hnr,
+                EKoord=ekoord,
+                NKoord=nkoord,
+                Messobjekt='Umwelt'  # Standardwert für Umweltdaten
+            )
+
+            # Erstelle einen eindeutigen MessungID
+            messung_id = "{}_{}_{}".format(strasse, row['Parameter'], datetime.strptime(row['Datum'], '%Y-%m-%dT%H:%M%z').strftime("%Y%m%d%H%M"))
+
+            # Füge neue Messung hinzu
+            umweltdaten = Umweltdaten.get(MessungID=messung_id) or Umweltdaten(
                 MessungID=messung_id,
                 Datum=datetime.strptime(row['Datum'], '%Y-%m-%dT%H:%M%z'),
                 Parameter=row['Parameter'],
@@ -116,14 +143,22 @@ def load_data_to_db(csv_file):
                 Status=row['Status'],
                 Standort=standort
             )
+    os.remove(temp_csv_path)
 
-# Hauptprozess
-def main():
+def load_and_process_csv_files():
+    temp_json_path = os.path.join(temp_dir, "metadaten.json")
+    download_file(json_url, temp_json_path)
+
+    standorte_dict = load_standorte_from_json(temp_json_path)
+
     for csv_url in csv_urls:
         logger.info(f"Verarbeite Datei: {csv_url}")
-        process_csv(csv_url)
-        logger.info("Daten in DB geladen")
+        process_csv(csv_url, standorte_dict)
+        logger.info("Datei in DB geladen")
+
+    os.remove(temp_json_path)
+    logger.info("Metadaten und temporäre CSV-Dateien wurden verarbeitet und gelöscht.")
 
 if __name__ == "__main__":
-    main()
+    load_and_process_csv_files()
 
