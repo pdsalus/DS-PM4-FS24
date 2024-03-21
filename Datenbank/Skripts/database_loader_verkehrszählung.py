@@ -38,17 +38,17 @@ bind_and_generate_mapping(db_file_path)
 # Liste der CSV-Datei-URLs
 csv_urls = [
     "https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2023.csv",
-    "https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2022.csv",
-    "https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2021.csv",
-    "https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2020.csv",
-    "https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2019.csv",
-    "https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2018.csv",
-    "https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2017.csv",
-    "https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2016.csv",
-    "https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2015.csv",
-    "https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2014.csv",
-    "https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2013.csv",
-    "https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2012.csv",
+    #"https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2022.csv",
+    #"https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2021.csv",
+    #"https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2020.csv",
+    #"https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2019.csv",
+    #"https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2018.csv",
+    #"https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2017.csv",
+    #"https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2016.csv",
+    #"https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2015.csv",
+    #"https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2014.csv",
+    #"https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2013.csv",
+    #"https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2012.csv",
 ]
 
 
@@ -78,22 +78,6 @@ def download_csv(url, path):
         logger.error("Fehler beim Herunterladen der CSV-Datei. Statuscode: {}".format(response.status_code))
 
 
-def get_next_standort_id():
-    with db_session:
-        # Finde die höchste aktuelle StandortID in der Datenbank
-        max_id = select(s.StandortID for s in Standorte).max()
-        
-        if max_id is not None:
-            # Extrahiere die Zahl aus der StandortID und inkrementiere sie
-            next_id_num = int(max_id.split('_')[1]) + 1
-        else:
-            # Wenn keine StandortID vorhanden ist, beginne mit 1
-            next_id_num = 1
-            
-        # Erstelle die neue StandortID
-        new_id = f"Standort_{next_id_num}"
-        return new_id
-
 # Funktion, um Daten aus der CSV-Datei in die Datenbank zu laden
 def load_data_to_db(csv_file):
     # CSV-Datei mit pandas lesen
@@ -106,32 +90,43 @@ def load_data_to_db(csv_file):
         for index, row in df.iterrows():
             
             # Generiere eine fortlaufende StandortID
-            standort_id = get_next_standort_id()
+            standort_id = "{}_{}".format(row['EKoord'], row['NKoord'])
+            
+            # Finde oder erstelle den Standort
+            standort = Standorte.get(StandortID=standort_id) or Standorte(
+                StandortID=standort_id,
+                StandortName=row['MSName'],
+                Strasse=row['Achse'],
+                HNr=str(row['HNr']),
+                EKoord=row['EKoord'],
+                NKoord=row['NKoord'],
+                Messobjekt='Verkehr'  # Standardwert für Verkehrsdaten
+            )
 
-            # Finde oder erstelle den Standort, der der Zählstelle zugeordnet ist
-            standort = Standorte.get(StandortID=standort_id) or Standorte(StandortID=standort_id, StandortName='Unbekannt')
+            # Finde oder erstelle die Messgruppe
+            messgruppe = Messgruppe.get(Knummer=row['Knummer']) or Messgruppe(
+                Knummer=row['Knummer'],
+                Kname=row['Kname'],
+            )
 
-
-            # Zählstelle finden oder erstellen, wenn sie noch nicht existiert
-            zaehlstelle = Zählstellen.get(ZSID=row['ZSID']) or Zählstellen(ZSID=row['ZSID'], ZSName=row['ZSName'], Standort=standort)
+            # Finde oder erstelle die Zählstelle
+            zaehlstelle = Zählstellen.get(ZSID=row['ZSID']) or Zählstellen(
+                ZSID=row['ZSID'],
+                ZSName=row['ZSName']
+            )
 
             # Messstelle finden oder erstellen
             messstelle = Messstellen.get(MSID=row['MSID']) or Messstellen(
                 MSID=row['MSID'],
-                MSName=row['MSName'],
-                Achse=row['Achse'],
-                HNr=str(row['HNr']),
                 Hoehe=str(row['Hoehe']),
-                EKoord=float(row['EKoord']),
-                NKoord=float(row['NKoord']),
                 Richtung=row['Richtung'],
-                Knummer=row['Knummer'],
-                Kname=row['Kname'],
                 AnzDetektoren=int(row['AnzDetektoren']),
                 D1ID=str(row['D1ID']),
                 D2ID=str(row['D2ID']),
                 D3ID=str(row['D3ID']),
                 D4ID=str(row['D4ID']),
+                Standort=standort,
+                Messgruppe=messgruppe,
                 Zählstelle=zaehlstelle
             )
             

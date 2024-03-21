@@ -31,22 +31,21 @@ class Standorte(db.Entity):
     EKoord = Required(float)
     NKoord = Required(float)
     Messobjekt = Required(str)
-    Messstellen = Set('Messstellen')
-    Umweltdaten = Set('Umweltdaten')
+    Messstelle = Set('Messstellen')  # Set von Messstellen
+    Umweltdaten = Set('Umweltdaten')  # Set von Umweltdaten
 
 class Messgruppe(db.Entity):
-    Knummer = PrimaryKey(str)  # Primärschlüssel
+    Knummer = PrimaryKey(int)  # Primärschlüssel
     Kname = Required(str)
-    Messstellen = Set('Messstellen')  # Set von Messstellen
+    Messstelle = Set('Messstellen')  # Set von Messstellen
 
 class Zählstellen(db.Entity):
     ZSID = PrimaryKey(str)  # Primärschlüssel
     ZSName = Required(str)
-    Messstellen = Set('Messstellen')  # Set von Messstellen
+    Messstelle = Set('Messstellen')  # Set von Messstellen
 
 class Messstellen(db.Entity):
     MSID = PrimaryKey(str)  # Primärschlüssel
-    MSName = Required(str)
     Hoehe = Optional(str)
     Richtung = Optional(str)
     AnzDetektoren = Optional(int)
@@ -56,8 +55,8 @@ class Messstellen(db.Entity):
     D4ID = Optional(str)
     Standort = Required(Standorte)  # Fremdschlüssel, verweist auf Standorte
     Messgruppe = Required(Messgruppe)  # Fremdschlüssel, verweist auf Messgruppe
-    Zählstellen = Required(Zählstellen)  # Fremdschlüssel, verweist auf Zählstelle
-    Verkehrszählungen = Set('Verkehrszählungen')  # Set von Verkehrszählungen
+    Zählstelle = Required(Zählstellen)  # Fremdschlüssel, verweist auf Zählstelle
+    Verkehrszählung = Set('Verkehrszählungen')  # Set von Verkehrszählungen
 
 class Verkehrszählungen(db.Entity):
     MessungID = PrimaryKey(str)  # Primärschlüssel
