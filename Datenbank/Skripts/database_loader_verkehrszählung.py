@@ -10,7 +10,7 @@ import requests
 import os
 import pandas as pd
 from pony.orm import db_session, commit
-from datetime import datetime
+from datetime import date, datetime, time
 import logging
 
 from database_setup import *
@@ -39,12 +39,12 @@ csv_urls = [
     "https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2020.csv",
     "https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2019.csv",
     "https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2018.csv",
-    "https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2017.csv",
-    "https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2016.csv",
-    "https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2015.csv",
-    "https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2014.csv",
-    "https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2013.csv",
-    "https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2012.csv",
+    #"https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2017.csv",
+    #"https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2016.csv",
+    #"https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2015.csv",
+    #"https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2014.csv",
+    #"https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2013.csv",
+    #"https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2012.csv",
 ]
 
 
@@ -121,22 +121,25 @@ def load_data_to_db(csv_file):
                 D2ID=str(row['D2ID']),
                 D3ID=str(row['D3ID']),
                 D4ID=str(row['D4ID']),
-                Standort=standort,
-                Messgruppe=messgruppe,
-                Zählstelle=zaehlstelle
+                StandortID=standort,
+                Knummer=messgruppe,
+                ZSID=zaehlstelle
             )
 
-            # Generiere die MessungID aus MSID und MessungDatZeit
-            messung_id = "{}_{}".format(row['MSID'], datetime.strptime(row['MessungDatZeit'], '%Y-%m-%dT%H:%M:%S').strftime("%Y%m%d%H%M%S"))
+            # Generiere die MessungID aus MSID, MessungDatum und MessungZeit
+            messung_datum = datetime.strptime(row['MessungDatZeit'], '%Y-%m-%dT%H:%M:%S').date()
+            messung_zeit = datetime.strptime(row['MessungDatZeit'], '%Y-%m-%dT%H:%M:%S').time()
+            messung_id = "{}_{}_{}".format(row['MSID'], messung_datum.strftime("%Y%m%d"), messung_zeit.strftime("%H%M%S"))
 
             # Verkehrszählung hinzufügen
             verkehrszählung = Verkehrszählungen.get(MessungID=messung_id) or Verkehrszählungen(
                 MessungID=messung_id,
-                MessungDatZeit=datetime.strptime(row['MessungDatZeit'], '%Y-%m-%dT%H:%M:%S'), 
+                MessungDatum=messung_datum,
+                MessungZeit=messung_zeit,
                 LieferDat=datetime.strptime(row['LieferDat'], '%Y-%m-%d'),
                 AnzFahrzeuge=int(row['AnzFahrzeuge']), 
                 AnzFahrzeugeStatus=row['AnzFahrzeugeStatus'], 
-                Messstelle=messstelle
+                MSID=messstelle
             )
 
 # Hauptprozess

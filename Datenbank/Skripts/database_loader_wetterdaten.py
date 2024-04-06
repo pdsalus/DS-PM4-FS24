@@ -11,7 +11,7 @@ import os
 import json
 import pandas as pd
 from pony.orm import db_session, commit
-from datetime import datetime
+from datetime import date, datetime, time
 import logging
 
 from database_setup import *
@@ -40,12 +40,12 @@ csv_urls = [
     "https://data.stadt-zuerich.ch/dataset/ugz_meteodaten_stundenmittelwerte/download/ugz_ogd_meteo_h1_2020.csv",
     "https://data.stadt-zuerich.ch/dataset/ugz_meteodaten_stundenmittelwerte/download/ugz_ogd_meteo_h1_2019.csv",
     "https://data.stadt-zuerich.ch/dataset/ugz_meteodaten_stundenmittelwerte/download/ugz_ogd_meteo_h1_2018.csv",
-    "https://data.stadt-zuerich.ch/dataset/ugz_meteodaten_stundenmittelwerte/download/ugz_ogd_meteo_h1_2017.csv",
-    "https://data.stadt-zuerich.ch/dataset/ugz_meteodaten_stundenmittelwerte/download/ugz_ogd_meteo_h1_2016.csv",
-    "https://data.stadt-zuerich.ch/dataset/ugz_meteodaten_stundenmittelwerte/download/ugz_ogd_meteo_h1_2015.csv",
-    "https://data.stadt-zuerich.ch/dataset/ugz_meteodaten_stundenmittelwerte/download/ugz_ogd_meteo_h1_2014.csv",
-    "https://data.stadt-zuerich.ch/dataset/ugz_meteodaten_stundenmittelwerte/download/ugz_ogd_meteo_h1_2013.csv",
-    "https://data.stadt-zuerich.ch/dataset/ugz_meteodaten_stundenmittelwerte/download/ugz_ogd_meteo_h1_2012.csv",
+    #"https://data.stadt-zuerich.ch/dataset/ugz_meteodaten_stundenmittelwerte/download/ugz_ogd_meteo_h1_2017.csv",
+    #"https://data.stadt-zuerich.ch/dataset/ugz_meteodaten_stundenmittelwerte/download/ugz_ogd_meteo_h1_2016.csv",
+    #"https://data.stadt-zuerich.ch/dataset/ugz_meteodaten_stundenmittelwerte/download/ugz_ogd_meteo_h1_2015.csv",
+    #"https://data.stadt-zuerich.ch/dataset/ugz_meteodaten_stundenmittelwerte/download/ugz_ogd_meteo_h1_2014.csv",
+    #"https://data.stadt-zuerich.ch/dataset/ugz_meteodaten_stundenmittelwerte/download/ugz_ogd_meteo_h1_2013.csv",
+    #"https://data.stadt-zuerich.ch/dataset/ugz_meteodaten_stundenmittelwerte/download/ugz_ogd_meteo_h1_2012.csv",
 
 ]
 
@@ -129,19 +129,24 @@ def process_csv(url, standorte_dict):
                 Messobjekt='Umwelt'  # Standardwert für Umweltdaten
             )
 
-            # Erstelle einen eindeutigen MessungID
-            messung_id = "{}_{}_{}".format(strasse, row['Parameter'], datetime.strptime(row['Datum'], '%Y-%m-%dT%H:%M%z').strftime("%Y%m%d%H%M"))
+            # Trenne das Datum und die Uhrzeit
+            datum_zeit_objekt = datetime.strptime(row['Datum'], '%Y-%m-%dT%H:%M%z')
+            messung_datum = datum_zeit_objekt.date()
+            messung_zeit = datum_zeit_objekt.time()
+            messung_id = "{}_{}_{}_{}".format(strasse.replace(" ", ""), row['Parameter'], messung_datum.strftime("%Y%m%d"), messung_zeit.strftime("%H%M%S"))
+
 
             # Füge neue Messung hinzu
             umweltdaten = Umweltdaten.get(MessungID=messung_id) or Umweltdaten(
                 MessungID=messung_id,
-                Datum=datetime.strptime(row['Datum'], '%Y-%m-%dT%H:%M%z'),
+                MessungDatum=messung_datum,
+                MessungZeit=messung_zeit,
                 Parameter=row['Parameter'],
                 Intervall=row['Intervall'],
                 Einheit=row['Einheit'],
                 Wert=float(row['Wert']),
                 Status=row['Status'],
-                Standort=standort
+                StandortID=standort
             )
     os.remove(temp_csv_path)
 

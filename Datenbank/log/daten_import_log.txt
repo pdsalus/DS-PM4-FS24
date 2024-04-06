@@ -88,3 +88,58 @@
 2024-04-06 16:54:12,394 - INFO - Datei erfolgreich heruntergeladen: /Users/larsschneckenburger/GitHub/Repository/DS-PM4-FS24/Datenbank/temp/schulferien.csv
 2024-04-06 16:54:12,403 - INFO - Verarbeite Datei: /Users/larsschneckenburger/GitHub/Repository/DS-PM4-FS24/Datenbank/temp/schulferien.csv
 2024-04-06 16:54:12,457 - INFO - Datei in DB geladen
+2024-04-06 17:06:07,079 - INFO - Datei erfolgreich heruntergeladen: /Users/larsschneckenburger/GitHub/Repository/DS-PM4-FS24/Datenbank/temp/schulferien.csv
+2024-04-06 17:06:07,094 - INFO - Verarbeite Datei: /Users/larsschneckenburger/GitHub/Repository/DS-PM4-FS24/Datenbank/temp/schulferien.csv
+2024-04-06 17:06:07,140 - INFO - Datei in DB geladen
+2024-04-06 20:03:25,865 - INFO - Verarbeite Datei: https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2023.csv
+2024-04-06 20:03:39,707 - INFO - CSV-Datei erfolgreich heruntergeladen.
+2024-04-06 20:08:53,467 - INFO - Datei in DB geladen
+2024-04-06 20:12:10,134 - INFO - Datei erfolgreich heruntergeladen: /Users/larsschneckenburger/GitHub/Repository/DS-PM4-FS24/Datenbank/temp/metadaten.json
+2024-04-06 20:12:10,141 - INFO - Verarbeite Datei: https://data.stadt-zuerich.ch/dataset/ugz_meteodaten_stundenmittelwerte/download/ugz_ogd_meteo_h1_2023.csv
+2024-04-06 20:12:12,346 - INFO - Datei erfolgreich heruntergeladen: /Users/larsschneckenburger/GitHub/Repository/DS-PM4-FS24/Datenbank/temp/ugz_ogd_meteo_h1_2023.csv
+2024-04-06 20:18:30,039 - INFO - Datei erfolgreich heruntergeladen: /Users/larsschneckenburger/GitHub/Repository/DS-PM4-FS24/Datenbank/temp/metadaten.json
+2024-04-06 20:18:30,044 - INFO - Verarbeite Datei: https://data.stadt-zuerich.ch/dataset/ugz_meteodaten_stundenmittelwerte/download/ugz_ogd_meteo_h1_2023.csv
+2024-04-06 20:18:31,955 - INFO - Datei erfolgreich heruntergeladen: /Users/larsschneckenburger/GitHub/Repository/DS-PM4-FS24/Datenbank/temp/ugz_ogd_meteo_h1_2023.csv
+2024-04-06 20:19:02,340 - INFO - Datei in DB geladen
+2024-04-06 20:19:02,341 - INFO - Metadaten und temporäre CSV-Dateien wurden verarbeitet und gelöscht.
+2024-04-06 20:21:50,161 - INFO - Verarbeite Datei: https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2023.csv
+2024-04-06 20:21:59,651 - INFO - CSV-Datei erfolgreich heruntergeladen.
+2024-04-06 20:26:47,245 - INFO - Datei in DB geladen
+2024-04-06 20:26:47,246 - INFO - Verarbeite Datei: https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2022.csv
+2024-04-06 20:27:09,189 - INFO - CSV-Datei erfolgreich heruntergeladen.
+2024-04-06 20:32:18,529 - INFO - Datei in DB geladen
+2024-04-06 20:32:18,530 - INFO - Verarbeite Datei: https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2021.csv
+2024-04-06 20:32:32,951 - INFO - CSV-Datei erfolgreich heruntergeladen.
+2024-04-06 20:37:47,221 - INFO - Datei in DB geladen
+2024-04-06 20:37:47,222 - INFO - Verarbeite Datei: https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2020.csv
+2024-04-06 20:37:57,610 - INFO - CSV-Datei erfolgreich heruntergeladen.
+2024-04-06 20:43:08,422 - INFO - Datei in DB geladen
+2024-04-06 20:43:08,423 - INFO - Verarbeite Datei: https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2019.csv
+2024-04-06 20:43:24,535 - INFO - CSV-Datei erfolgreich heruntergeladen.
+2024-04-06 20:48:42,772 - INFO - Datei in DB geladen
+2024-04-06 20:48:42,773 - INFO - Verarbeite Datei: https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2018.csv
+2024-04-06 20:48:51,389 - INFO - CSV-Datei erfolgreich heruntergeladen.
+2024-04-06 20:54:06,841 - INFO - Datei in DB geladen
+2024-04-06 20:54:09,287 - INFO - Datei erfolgreich heruntergeladen: /Users/larsschneckenburger/GitHub/Repository/DS-PM4-FS24/Datenbank/temp/metadaten.json
+2024-04-06 20:54:09,299 - INFO - Verarbeite Datei: https://data.stadt-zuerich.ch/dataset/ugz_meteodaten_stundenmittelwerte/download/ugz_ogd_meteo_h1_2023.csv
+2024-04-06 20:54:10,814 - INFO - Datei erfolgreich heruntergeladen: /Users/larsschneckenburger/GitHub/Repository/DS-PM4-FS24/Datenbank/temp/ugz_ogd_meteo_h1_2023.csv
+2024-04-06 20:54:37,657 - INFO - Datei in DB geladen
+2024-04-06 20:54:37,657 - INFO - Verarbeite Datei: https://data.stadt-zuerich.ch/dataset/ugz_meteodaten_stundenmittelwerte/download/ugz_ogd_meteo_h1_2022.csv
+2024-04-06 20:54:39,057 - INFO - Datei erfolgreich heruntergeladen: /Users/larsschneckenburger/GitHub/Repository/DS-PM4-FS24/Datenbank/temp/ugz_ogd_meteo_h1_2022.csv
+2024-04-06 20:55:08,968 - INFO - Datei in DB geladen
+2024-04-06 20:55:08,968 - INFO - Verarbeite Datei: https://data.stadt-zuerich.ch/dataset/ugz_meteodaten_stundenmittelwerte/download/ugz_ogd_meteo_h1_2021.csv
+2024-04-06 20:55:12,176 - INFO - Datei erfolgreich heruntergeladen: /Users/larsschneckenburger/GitHub/Repository/DS-PM4-FS24/Datenbank/temp/ugz_ogd_meteo_h1_2021.csv
+2024-04-06 20:55:42,018 - INFO - Datei in DB geladen
+2024-04-06 20:55:42,018 - INFO - Verarbeite Datei: https://data.stadt-zuerich.ch/dataset/ugz_meteodaten_stundenmittelwerte/download/ugz_ogd_meteo_h1_2020.csv
+2024-04-06 20:55:49,510 - INFO - Datei erfolgreich heruntergeladen: /Users/larsschneckenburger/GitHub/Repository/DS-PM4-FS24/Datenbank/temp/ugz_ogd_meteo_h1_2020.csv
+2024-04-06 20:56:19,898 - INFO - Datei in DB geladen
+2024-04-06 20:56:19,898 - INFO - Verarbeite Datei: https://data.stadt-zuerich.ch/dataset/ugz_meteodaten_stundenmittelwerte/download/ugz_ogd_meteo_h1_2019.csv
+2024-04-06 20:56:21,485 - INFO - Datei erfolgreich heruntergeladen: /Users/larsschneckenburger/GitHub/Repository/DS-PM4-FS24/Datenbank/temp/ugz_ogd_meteo_h1_2019.csv
+2024-04-06 20:56:50,663 - INFO - Datei in DB geladen
+2024-04-06 20:56:50,663 - INFO - Verarbeite Datei: https://data.stadt-zuerich.ch/dataset/ugz_meteodaten_stundenmittelwerte/download/ugz_ogd_meteo_h1_2018.csv
+2024-04-06 20:56:52,555 - INFO - Datei erfolgreich heruntergeladen: /Users/larsschneckenburger/GitHub/Repository/DS-PM4-FS24/Datenbank/temp/ugz_ogd_meteo_h1_2018.csv
+2024-04-06 20:57:20,130 - INFO - Datei in DB geladen
+2024-04-06 20:57:20,130 - INFO - Metadaten und temporäre CSV-Dateien wurden verarbeitet und gelöscht.
+2024-04-06 20:57:21,893 - INFO - Datei erfolgreich heruntergeladen: /Users/larsschneckenburger/GitHub/Repository/DS-PM4-FS24/Datenbank/temp/schulferien.csv
+2024-04-06 20:57:21,906 - INFO - Verarbeite Datei: /Users/larsschneckenburger/GitHub/Repository/DS-PM4-FS24/Datenbank/temp/schulferien.csv
+2024-04-06 20:57:21,952 - INFO - Datei in DB geladen

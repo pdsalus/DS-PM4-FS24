@@ -10,7 +10,7 @@ Created on Tue Mar 19 21:09:00 2024
 """
 
 import os
-from datetime import datetime
+from datetime import date, datetime, time
 from pony.orm import *
 
 # Basispfad zum Repository
@@ -53,28 +53,30 @@ class Messstellen(db.Entity):
     D2ID = Optional(str)
     D3ID = Optional(str)
     D4ID = Optional(str)
-    Standort = Required(Standorte)  # Fremdschlüssel, verweist auf Standorte
-    Messgruppe = Required(Messgruppe)  # Fremdschlüssel, verweist auf Messgruppe
-    Zählstelle = Required(Zählstellen)  # Fremdschlüssel, verweist auf Zählstelle
+    StandortID = Required(Standorte)  # Fremdschlüssel, verweist auf Standorte
+    Knummer = Required(Messgruppe)  # Fremdschlüssel, verweist auf Messgruppe
+    ZSID = Required(Zählstellen)  # Fremdschlüssel, verweist auf Zählstelle
     Verkehrszählung = Set('Verkehrszählungen')  # Set von Verkehrszählungen
 
 class Verkehrszählungen(db.Entity):
     MessungID = PrimaryKey(str)  # Primärschlüssel
-    MessungDatZeit = Required(datetime)
+    MessungDatum = Required(date)
+    MessungZeit = Required(time)
     LieferDat = Required(datetime)
     AnzFahrzeuge = Required(int)
     AnzFahrzeugeStatus = Required(str)
-    Messstelle = Required(Messstellen)  # Fremdschlüssel, verweist auf Messstellen
+    MSID = Required(Messstellen)  # Fremdschlüssel, verweist auf Messstellen
 
 class Umweltdaten(db.Entity):
     MessungID = PrimaryKey(str)  # Primärschlüssel
-    Datum = Required(datetime)
+    MessungDatum = Required(date)
+    MessungZeit = Optional(time)
     Parameter = Required(str)
     Intervall = Required(str)
     Einheit = Required(str)
     Wert = Optional(float)
     Status = Required(str)
-    Standort = Required(Standorte)  # Fremdschlüssel, verweist auf Standorte
+    StandortID = Required(Standorte)  # Fremdschlüssel, verweist auf Standorte
 
 class Ereignisse(db.Entity):
     EreignisID = PrimaryKey(str)  # Primärschlüssel
