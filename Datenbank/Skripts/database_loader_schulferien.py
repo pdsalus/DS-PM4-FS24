@@ -60,7 +60,10 @@ def process_ferien_csv(url):
             end_date = datetime.strptime(row['end_date'], '%Y-%m-%dT%H:%M:%SZ')
             
             # Erstelle einen eindeutigen EreignisID
-            ereignis_id = "{}_{}".format(start_date, end_date)
+            ereignis_id = "{}_{}".format(
+                start_date.strftime('%Y-%m-%d'),
+                end_date.strftime('%Y-%m-%d')
+            )
 
             # Füge neues Ereignis hinzu
             ereignis = Ereignisse.get(EreignisID=ereignis_id) or Ereignisse(
