@@ -72,3 +72,19 @@
 2024-03-21 21:57:02,917 - INFO - Datei erfolgreich heruntergeladen: /Users/larsschneckenburger/GitHub/Repository/DS-PM4-FS24/Datenbank/temp/ugz_ogd_meteo_h1_2012.csv
 2024-03-21 21:57:28,139 - INFO - Datei in DB geladen
 2024-03-21 21:57:28,140 - INFO - Metadaten und temporäre CSV-Dateien wurden verarbeitet und gelöscht.
+2024-04-06 16:28:42,069 - INFO - Datei erfolgreich heruntergeladen: /Users/larsschneckenburger/GitHub/Repository/DS-PM4-FS24/Datenbank/temp/schulferien.csv
+2024-04-06 16:29:56,573 - INFO - Datei erfolgreich heruntergeladen: /Users/larsschneckenburger/GitHub/Repository/DS-PM4-FS24/Datenbank/temp/schulferien.csv
+2024-04-06 16:30:11,386 - INFO - Datei erfolgreich heruntergeladen: /Users/larsschneckenburger/GitHub/Repository/DS-PM4-FS24/Datenbank/temp/schulferien.csv
+2024-04-06 16:36:35,718 - INFO - Datei erfolgreich heruntergeladen: /Users/larsschneckenburger/GitHub/Repository/DS-PM4-FS24/Datenbank/temp/schulferien.csv
+2024-04-06 16:37:52,293 - INFO - Verarbeite Datei: https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2023.csv
+2024-04-06 16:38:01,400 - INFO - CSV-Datei erfolgreich heruntergeladen.
+2024-04-06 16:38:23,018 - INFO - Datei erfolgreich heruntergeladen: /Users/larsschneckenburger/GitHub/Repository/DS-PM4-FS24/Datenbank/temp/schulferien.csv
+2024-04-06 16:40:59,280 - INFO - Datei erfolgreich heruntergeladen: /Users/larsschneckenburger/GitHub/Repository/DS-PM4-FS24/Datenbank/temp/schulferien.csv
+2024-04-06 16:42:45,111 - INFO - Datei erfolgreich heruntergeladen: /Users/larsschneckenburger/GitHub/Repository/DS-PM4-FS24/Datenbank/temp/schulferien.csv
+2024-04-06 16:42:52,639 - INFO - Datei erfolgreich heruntergeladen: /Users/larsschneckenburger/GitHub/Repository/DS-PM4-FS24/Datenbank/temp/schulferien.csv
+2024-04-06 16:44:20,349 - INFO - Datei erfolgreich heruntergeladen: /Users/larsschneckenburger/GitHub/Repository/DS-PM4-FS24/Datenbank/temp/schulferien.csv
+2024-04-06 16:52:17,253 - INFO - Datei erfolgreich heruntergeladen: /Users/larsschneckenburger/GitHub/Repository/DS-PM4-FS24/Datenbank/temp/schulferien.csv
+2024-04-06 16:53:55,812 - INFO - Datei erfolgreich heruntergeladen: /Users/larsschneckenburger/GitHub/Repository/DS-PM4-FS24/Datenbank/temp/schulferien.csv
+2024-04-06 16:54:12,394 - INFO - Datei erfolgreich heruntergeladen: /Users/larsschneckenburger/GitHub/Repository/DS-PM4-FS24/Datenbank/temp/schulferien.csv
+2024-04-06 16:54:12,403 - INFO - Verarbeite Datei: /Users/larsschneckenburger/GitHub/Repository/DS-PM4-FS24/Datenbank/temp/schulferien.csv
+2024-04-06 16:54:12,457 - INFO - Datei in DB geladen

@@ -15,6 +15,7 @@ repo_base_path = "/Users/larsschneckenburger/GitHub/Repository/DS-PM4-FS24"
 # Setze die Pfade zu den Skripten
 verkehr_path = os.path.join(repo_base_path, "Datenbank", "Skripts", "database_loader_verkehrszählung.py")
 wetter_path = os.path.join(repo_base_path, "Datenbank", "Skripts", "database_loader_wetterdaten.py")
+schulferien_path = os.path.join(repo_base_path, "Datenbank", "Skripts", "database_loader_schulferien.py")
 
 def run_script(script_path):
     subprocess.run(["python", script_path], check=True)
@@ -29,7 +30,11 @@ if __name__ == "__main__":
         print(f"Starte {wetter_path}")
         run_script(wetter_path)
         
-        print("Beide Skripte wurden erfolgreich ausgeführt.")
+        # Führe das Skript für Schulferien aus
+        print(f"Starte {wetter_path}")
+        run_script(schulferien_path)
+        
+        print("Skripte wurden erfolgreich ausgeführt.")
         
     except subprocess.CalledProcessError as e:
         print(f"Fehler beim Ausführen des Skripts: {e}")
