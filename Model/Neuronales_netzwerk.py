@@ -10,43 +10,58 @@ import numpy as np
 import pandas as pd
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler, OneHotEncoder
+from sklearn.compose import ColumnTransformer
 from tensorflow.keras.models import Sequential
 from tensorflow.keras.layers import Dense, Dropout, BatchNormalization
 from tensorflow.keras.callbacks import EarlyStopping, ReduceLROnPlateau
 from tensorflow.keras.optimizers import Adam
-from tensorflow.keras.utils import to_categorical
 
+from google.colab import drive
 # Lade df_merged aus der HDF5-Datei
-data_model = pd.read_hdf('data_model.h5', 'df_merged')
+data = pd.read_hdf('/content/drive/MyDrive/PM4/data_model.h5', 'df_merged')
+
 
 # Konvertiere 'MessungZeit' zurück in den Datentyp time
-data_model['MessungZeit'] = pd.to_datetime(data_model['MessungZeit'], format='%H:%M:%S').dt.time
+data['MessungZeit'] = pd.to_datetime(data['MessungZeit'], format='%H:%M:%S').dt.time
 
-# Daten vorbereiten
-features = data_model[['Wochentag', 'Stunde', 'MSID_numerisch']].copy()
-labels = data_model['AnzFahrzeuge'].values
+# Feature-Engineering und -Auswahl
+features = data[['MSIDNumerisch', 'Stunde', 'WochentagNumerisch', 'Kalenderwoche', 'Jahr', 'IstFerientag', 'RainDur', 'T']].copy()
+labels = data['AnzFahrzeuge'].values
 
-# Wochentag in One-Hot-Encoding umwandeln
-wochentag_encoder = OneHotEncoder(sparse=False)
-wochentag_encoded = wochentag_encoder.fit_transform(features[['Wochentag']])
-features_encoded = np.concatenate([wochentag_encoded, features.drop('Wochentag', axis=1)], axis=1)
+# One-Hot-Encoding für kategoriale Features
+categorical_features = ['WochentagNumerisch', 'Stunde', 'MSIDNumerisch', 'Kalenderwoche']
+one_hot_encoder = OneHotEncoder(sparse=True)
 
-# Daten normalisieren
+# Numerische Features normalisieren
+numerical_features = ['Jahr', 'IstFerientag', 'RainDur', 'T']
 scaler = StandardScaler()
-features_scaled = scaler.fit_transform(features_encoded)
+
+preprocessor = ColumnTransformer(
+    transformers=[
+        ('num', StandardScaler(), numerical_features),
+        ('cat', one_hot_encoder, categorical_features)
+    ])
+
+# Vorverarbeitete Features
+X_processed = preprocessor.fit_transform(features)
 
 # Aufteilen in Trainings- und Testdaten
-X_train, X_test, y_train, y_test = train_test_split(features_scaled, labels, test_size=0.2, random_state=42)
+X_train, X_test, y_train, y_test = train_test_split(X_processed, labels, test_size=0.2, random_state=42)
+
+# Teile die Trainingsdaten erneut auf, um ein Validierungsset zu erstellen
+X_train_part, X_val, y_train_part, y_val = train_test_split(X_train, y_train, test_size=0.2, random_state=42)
 
 # Modell definieren
 model = Sequential([
     Dense(128, input_shape=(X_train.shape[1],), activation='relu'),
     BatchNormalization(),
-    Dropout(0.2),
+    Dropout(0.3),
     Dense(64, activation='relu'),
     BatchNormalization(),
-    Dropout(0.2),
+    Dropout(0.3),
     Dense(32, activation='relu'),
+    BatchNormalization(),
+    Dropout(0.3),
     Dense(1)
 ])
 
@@ -55,12 +70,15 @@ optimizer = Adam(learning_rate=0.001)
 model.compile(optimizer=optimizer, loss='mse', metrics=['mae'])
 
 # Callbacks definieren
-early_stopping = EarlyStopping(monitor='val_loss', patience=10, restore_best_weights=True)
-reduce_lr = ReduceLROnPlateau(monitor='val_loss', factor=0.2, patience=5, min_lr=0.0001)
+early_stopping = EarlyStopping(monitor='val_loss', patience=15, restore_best_weights=True)
+reduce_lr = ReduceLROnPlateau(monitor='val_loss', factor=0.2, patience=10, min_lr=0.00001)
 
 # Modell trainieren
-history = model.fit(X_train, y_train, epochs=100, batch_size=32, validation_split=0.2, callbacks=[early_stopping, reduce_lr], verbose=1)
+history = model.fit(X_train_part, y_train_part, epochs=150, batch_size=64, validation_data=(X_val, y_val), callbacks=[early_stopping, reduce_lr], verbose=2)
 
-# Modellbewertung
-test_loss, test_mae = model.evaluate(X_test, y_test, verbose=0)
-print(f'Test MAE: {test_mae}')
+# Modell mit Testdaten evaluieren
+test_loss, test_mae = model.evaluate(X_test, y_test, verbose=2)
+
+print(f"Testverlust: {test_loss:.4f}")
+print(f"Test MAE: {test_mae:.4f}")
+
