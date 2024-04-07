@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
+Neuronales Netzwerk
+
+Erstentwurf, nicht auführbar da zu speicherintensiv auf Colab
+
 Created on Sun Apr  7 00:43:58 2024
 
 @author: larsschneckenburger
@@ -15,11 +19,10 @@ from tensorflow.keras.models import Sequential
 from tensorflow.keras.layers import Dense, Dropout, BatchNormalization
 from tensorflow.keras.callbacks import EarlyStopping, ReduceLROnPlateau
 from tensorflow.keras.optimizers import Adam
-
 from google.colab import drive
+
 # Lade df_merged aus der HDF5-Datei
 data = pd.read_hdf('/content/drive/MyDrive/PM4/data_model.h5', 'df_merged')
-
 
 # Konvertiere 'MessungZeit' zurück in den Datentyp time
 data['MessungZeit'] = pd.to_datetime(data['MessungZeit'], format='%H:%M:%S').dt.time
