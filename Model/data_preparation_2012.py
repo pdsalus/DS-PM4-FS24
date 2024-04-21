@@ -13,6 +13,10 @@ import os
 import pandas as pd
 import numpy as np
 
+# TODO
+# Bei Feiertagen ist das Enddatum immer der nächste Tag, zb für 1 August ist
+# Startdatum 01.08 und Enddatum 02.8
+
 # Basispfad zum Repository
 repo_base_path = "/Users/larsschneckenburger/GitHub/Repository/DS-PM4-FS24"
 
@@ -49,11 +53,29 @@ verkehrszählung_df['MonatNumerisch'] = verkehrszählung_df['MessungDatum'].dt.m
 verkehrszählung_df['Jahr'] = verkehrszählung_df['MessungDatum'].dt.year
 
 
+# Umweltdaten laden
+query_umwelt = """
+SELECT MessungDatum, MessungZeit, Parameter, Wert, Einheit
+FROM Umweltdaten
+"""
+df_umwelt = pd.read_sql_query(query_umwelt, conn)
+
+# Umweltdaten: Mittelwert für jede Messzeit bilden
+df_umwelt['MessungDatum'] = pd.to_datetime(df_umwelt['MessungDatum'])
+df_umwelt['MessungZeit'] = pd.to_datetime(df_umwelt['MessungZeit'], format='%H:%M:%S').dt.time
+df_umwelt_avg = df_umwelt.groupby(['MessungDatum', 'MessungZeit', 'Parameter']).agg({'Wert': 'mean'}).reset_index()
+
+# Daten pivotieren
+df_umwelt_pivot = df_umwelt_avg.pivot_table(index=['MessungDatum', 'MessungZeit'], columns='Parameter', values='Wert').reset_index()
+
+# Daten zusammenführen
+df_merged = pd.merge(verkehrszählung_df, df_umwelt_pivot, on=['MessungDatum', 'MessungZeit'], how='left')
+
 
 # Konvertiere 'MessungZeit' in einen String
-verkehrszählung_df['MessungZeit'] = verkehrszählung_df['MessungZeit'].astype(str)
+df_merged['MessungZeit'] = df_merged['MessungZeit'].astype(str)
 
 # Speichere df_merged in einer HDF5-Datei
-verkehrszählung_df.to_hdf('data_model.h5', key='df_2012', mode='w', format='table', complevel=9)
+df_merged.to_hdf('data_model.h5', key='df_2012', mode='w', format='table', complevel=9)
 
 
