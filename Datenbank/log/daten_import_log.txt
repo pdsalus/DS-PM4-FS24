@@ -220,3 +220,7 @@
 2024-04-08 19:45:21,465 - INFO - Datei erfolgreich heruntergeladen: /Users/larsschneckenburger/GitHub/Repository/DS-PM4-FS24/Datenbank/temp/schulferien.csv
 2024-04-08 19:45:21,485 - INFO - Verarbeite Datei: /Users/larsschneckenburger/GitHub/Repository/DS-PM4-FS24/Datenbank/temp/schulferien.csv
 2024-04-08 19:45:21,552 - INFO - Datei in DB geladen
+2024-04-21 22:17:44,815 - INFO - Verarbeite Datei: https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2024.csv
+2024-04-21 22:17:50,491 - INFO - CSV-Datei erfolgreich heruntergeladen.
+2024-04-21 22:19:26,754 - INFO - Datei in DB geladen
+2024-04-21 22:19:26,754 - INFO - Verarbeite Datei: https://data.stadt-zuerich.ch/dataset/sid_dav_verkehrszaehlung_miv_od2031/download/sid_dav_verkehrszaehlung_miv_od2031_2023.csv
