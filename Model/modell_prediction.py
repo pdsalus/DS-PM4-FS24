@@ -11,15 +11,18 @@ import pandas as pd
 from tensorflow.keras.models import load_model
 from sklearn.compose import ColumnTransformer
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
+from joblib import load
 
 # Basispfad zum Repository
 repo_base_path = "/Users/larsschneckenburger/GitHub/Repository/DS-PM4-FS24"
 
-# Konfiguriere den Pfad zum Modell
+# Modell laden
 model_path = os.path.join(repo_base_path, "Model", "modell_verkehrsprognose_zh.h5")
-
-# Lade das Modell
 model = load_model(model_path)
+
+# Preprocessor laden
+preprocessor_path = os.path.join(repo_base_path, "Model", "preprocessor.joblib")
+preprocessor = load(preprocessor_path)
 
 # Vorverarbeitungs-Transformer, der während des Trainings verwendet wurde
 categorical_features = ['MSIDNumerisch', 'Stunde', 'WochentagNumerisch', 'Kalenderwoche']
@@ -33,11 +36,11 @@ preprocessor = ColumnTransformer(
 
 # Daten vorbereiten
 new_data = pd.DataFrame({
-    'MSIDNumerisch': [123],
-    'Stunde': [14],
-    'WochentagNumerisch': [3],
-    'Kalenderwoche': [22],
-    'Jahr': [2024]
+    'MSIDNumerisch': ['001001'],
+    'Stunde': [0],
+    'WochentagNumerisch': [6],
+    'Kalenderwoche': [52],
+    'Jahr': [2023]
 })
 
 # Vorverarbeitungsprozess auf die neuen Daten anwenden

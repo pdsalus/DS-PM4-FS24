@@ -13,9 +13,6 @@ import os
 import pandas as pd
 import numpy as np
 
-# TODO
-# Bei Feiertagen ist das Enddatum immer der nächste Tag, zb für 1 August ist
-# Startdatum 01.08 und Enddatum 02.8
 
 # Basispfad zum Repository
 repo_base_path = "/Users/larsschneckenburger/GitHub/Repository/DS-PM4-FS24"
@@ -31,7 +28,6 @@ conn = sqlite3.connect(db_file)
 query = """
 SELECT MSID, AnzFahrzeuge, MessungDatum, MessungZeit
 FROM Verkehrszählungen
-WHERE MessungDatum BETWEEN '2018-01-01' AND '2023-12-31'
 """
 verkehrszählung_df = pd.read_sql_query(query, conn)
 
@@ -58,7 +54,6 @@ verkehrszählung_df['Jahr'] = verkehrszählung_df['MessungDatum'].dt.year
 query_umwelt = """
 SELECT MessungDatum, MessungZeit, Parameter, Wert, Einheit
 FROM Umweltdaten
-WHERE MessungDatum BETWEEN '2018-01-01' AND '2023-12-31'
 """
 df_umwelt = pd.read_sql_query(query_umwelt, conn)
 
@@ -73,46 +68,11 @@ df_umwelt_pivot = df_umwelt_avg.pivot_table(index=['MessungDatum', 'MessungZeit'
 # Daten zusammenführen
 df_merged = pd.merge(verkehrszählung_df, df_umwelt_pivot, on=['MessungDatum', 'MessungZeit'], how='left')
 
-# SQL-Abfrage, um Daten über Ferientage zu erhalten
-query_ferien = """
-SELECT StartDatum, EndDatum
-FROM Ereignisse
-"""
-
-df_ferien = pd.read_sql_query(query_ferien, conn)
-
-# Datumsspalten in datetime konvertieren
-df_ferien['StartDatum'] = pd.to_datetime(df_ferien['StartDatum'])
-df_ferien['EndDatum'] = pd.to_datetime(df_ferien['EndDatum'])
-
-# Generiere eine Liste aller Ferientage
-ferientage_liste = []
-for _, row in df_ferien.iterrows():
-    ferientage_liste.extend(pd.date_range(start=row['StartDatum'], end=row['EndDatum']).tolist())
-
-# Erstelle einen DataFrame aus der Liste der Ferientage
-df_ferientage = pd.DataFrame(ferientage_liste, columns=['Ferientag'])
-df_ferientage['Ferientag'] = pd.to_datetime(df_ferientage['Ferientag'])
-
-# Entfernen von Duplikaten
-df_ferientage = df_ferientage.drop_duplicates()
-
-# Füge eine Kennzeichnung hinzu, um Ferientage zu identifizieren
-df_ferientage['IstFerientag'] = 1
-
-# Merge df_merged mit df_ferientage, um Ferientage zu kennzeichnen
-df_merged = pd.merge(df_merged, df_ferientage, left_on='MessungDatum', right_on='Ferientag', how='left')
-
-# Ersetze NaNs durch 0, um Nicht-Ferientage zu kennzeichnen
-df_merged['IstFerientag'].fillna(0, inplace=True)
-
-# Entferne die Spalte 'Ferientag', falls sie nicht benötigt wird
-df_merged.drop(columns=['Ferientag'], inplace=True)
 
 # Konvertiere 'MessungZeit' in einen String
 df_merged['MessungZeit'] = df_merged['MessungZeit'].astype(str)
 
 # Speichere df_merged in einer HDF5-Datei
-df_merged.to_hdf('data_model.h5', key='df_2018', mode='w', format='table', complevel=9)
+df_merged.to_hdf('data_model.h5', key='df_2012', mode='w', format='table', complevel=9)
 
 
