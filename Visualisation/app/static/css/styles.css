@@ -1,46 +1,39 @@
-/* Stilvorgaben für die Navbar */
+/* Global Settings */
+html {
+  height: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; /* Use viewport height to ensure the footer sticks at the bottom */
+  margin: 0;
+}
+
+.content-wrap {
+  flex: 1;
+  padding-bottom: 60px; /* Equal or larger than footer's height */
+}
+
+/* Kombinierte Stilvorgaben für die Navbar */
 .navbar-dark .navbar-brand {
-  /* Farbe */
-  color: #8bdee0;
+  color: #8bdee0;  /* Heller Türkiston für Markenname */
+  font-size: 40px; /* Größere Schrift für die Markierung */
 }
 
-/* Stilvorgaben für die Navbar */
-.navbar-brand {
-  /* Farbe */
-  font-size: 40px;
-}
-
-/* Stilvorgaben für die Karte */
-#map {
-  /* Höhe der Karte */
-  height: 500px;
-  /* Breite der Karte */
-  width: 100%;
-  /* Zentriert die Karte und setzt einen automatischen Rand links und rechts */
-  margin: 0 auto;
-  /* Abstand unter der Karte */
-  margin-bottom: 20px;
-  /* Abstand ober der Karte */
-  margin-top: 20px;
-}
-
-/* Stilvorgaben für den Footer */
+/* Footer */
 .custom-footer {
-  /* Dunkler Hintergrund */
-  background-color: #333;
-  /* Weißer Text */
-  color: #fff;
-  /* Abstand oben und unten */
-  padding: 20px 0;
-  /* Schriftgröße */
-  font-size: 16px;
+  background-color: #333;  /* Dunkler Hintergrund */
+  color: #fff;             /* Weißer Text für bessere Lesbarkeit */
+  padding: 20px 0;         /* Vertikaler Polsterung oben und unten */
+  font-size: 16px;         /* Einheitliche Schriftgröße */
+  position: absolute;
+  bottom: 0;
+  width: 100%;
 }
 
 .custom-footer h5 {
-  /* Fetter Text für Überschriften */
-  font-weight: bold;
-  /* Abstand vor der Überschrift */
-  margin-top: 0;
-  /* Abstand nach der Überschrift */
-  margin-bottom: 15px;
+  font-weight: bold;       /* Fette Schrift für Überschriften */
+  margin-top: 0;           /* Kein zusätzlicher Abstand oben */
+  margin-bottom: 15px;     /* Abstand nach der Überschrift */
 }
