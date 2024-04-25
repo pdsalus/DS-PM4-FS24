@@ -1,0 +1,46 @@
+/* Stilvorgaben für die Navbar */
+.navbar-dark .navbar-brand {
+  /* Farbe */
+  color: #8bdee0;
+}
+
+/* Stilvorgaben für die Navbar */
+.navbar-brand {
+  /* Farbe */
+  font-size: 40px;
+}
+
+/* Stilvorgaben für die Karte */
+#map {
+  /* Höhe der Karte */
+  height: 500px;
+  /* Breite der Karte */
+  width: 100%;
+  /* Zentriert die Karte und setzt einen automatischen Rand links und rechts */
+  margin: 0 auto;
+  /* Abstand unter der Karte */
+  margin-bottom: 20px;
+  /* Abstand ober der Karte */
+  margin-top: 20px;
+}
+
+/* Stilvorgaben für den Footer */
+.custom-footer {
+  /* Dunkler Hintergrund */
+  background-color: #333;
+  /* Weißer Text */
+  color: #fff;
+  /* Abstand oben und unten */
+  padding: 20px 0;
+  /* Schriftgröße */
+  font-size: 16px;
+}
+
+.custom-footer h5 {
+  /* Fetter Text für Überschriften */
+  font-weight: bold;
+  /* Abstand vor der Überschrift */
+  margin-top: 0;
+  /* Abstand nach der Überschrift */
+  margin-bottom: 15px;
+}
