@@ -1,24 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
+  <!DOCTYPE html>
+  <html lang="en">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-    <title>DriveZH</title>
-
-    <!-- Bootstrap CSS -->
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-      integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN"
-      crossorigin="anonymous"
-    />
-
-    <!-- Custom CSS -->
-    <link
-      rel="stylesheet"
-      href="{{ url_for('static', filename='css/styles.css') }}"
-    />
+      <meta charset="utf-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+      <title>DriveZH</title>
+      <!-- Bootstrap CSS -->
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+      <!-- Bootstrap Icons -->
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
+      <!-- Custom CSS -->
+      <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
   </head>
   <body>
     <!-- Navigationsleiste -->
@@ -59,7 +53,11 @@
     <!-- Main Content -->
     <div id="content-wrap">
       <section class="container">
-        <h3>Verkehrsstandorte in Zürich</h3>
+        <div class="section-title">
+            <h3> Züri's Verkehrsknotenpunkte
+                <i class="bi bi-info-circle" data-bs-toggle="tooltip" data-bs-placement="right" title="Diese Karte zeigt alle verfügbaren Messstellen in Zürich an."></i>
+            </h3>
+        </div>
       </section>
       <!-- Erstellung des Map Elements -->
       <div class="container">
@@ -73,7 +71,7 @@
         <div class="row">
           <div class="col-md-4">
             <h5>Über uns</h5>
-            <p>Entwickelt im Rahmen des <em>PM4 - Big Data Project</em>, Klasse DS21t, im Semester FS2024 an der ZHAW <em>School of Engineering</em>. © 2024.</p>
+            <p>Entwickelt im Rahmen des <em>PM4 - Big Data Project</em>, Klasse DS21t, an der ZHAW <em>School of Engineering</em>. © FS2024.</p>
           </div>
           <div class="col-md-4">
             <h5>Kontakt</h5>
