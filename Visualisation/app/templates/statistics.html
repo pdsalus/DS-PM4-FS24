@@ -1,79 +1,140 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
+<head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>DriveZH</title>
     <!-- Bootstrap CSS -->
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-      integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN"
-      crossorigin="anonymous"
-    />
-
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
     <!-- Custom CSS -->
-    <link
-      rel="stylesheet"
-      href="{{ url_for('static', filename='css/styles.css') }}"
-    />
-  </head>
-  <body>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
     <!-- Navigationsleiste -->
-    <nav
-      class="navbar navbar-expand-sm navbar-dark"
-      style="background-color: #333"
-    >
-      <div class="container">
-        <a class="navbar-brand mb-0" href="/">DriveZH</a>
-        <button
-          type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#navbarNav"
-          class="navbar-toggler"
-          aria-controls="navbarNav"
-          aria-expanded="false"
-          aria-label="Toggle navigation"
-        >
-          <span class="navbar-toggler-icon"></span>
-        </button>
-        <!-- Menu -->
-        <div class="collapse navbar-collapse" id="navbarNav">
-          <ul class="navbar-nav">
-            <li class="nav-item">
-              <a href="/map" class="nav-link"> Map </a>
-            </li>
-            <li class="nav-item">
-              <a href="/simulator" class="nav-link"> Simulator </a>
-            </li>
-            <li class="nav-item">
-              <a href="#" class="nav-link active"> Statistics </a>
-            </li>
-          </ul>
+    <nav class="navbar navbar-expand-sm navbar-dark" style="background-color: #333">
+        <div class="container">
+            <a class="navbar-brand mb-0" href="/">DriveZH</a>
+            <button type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" class="navbar-toggler" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <!-- Menu -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a href="/map" class="nav-link"> Karte </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="/simulator" class="nav-link"> Simulator </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link active"> Statistiken </a>
+                    </li>
+                </ul>
+            </div>
         </div>
-      </div>
     </nav>
 
     <!-- Main Section -->
     <section class="container">
-      <h3>Titel</h3>
-    </section>
+        <div class="section-title">
+            <h3> Züri's Verkehrsknotenpunkte interaktiv erleben
+                <i class="bi bi-info-circle" data-bs-toggle="tooltip" data-bs-placement="right" title="Diese Karte zeigt alle verfügbaren Messstellen in Zürich an. Wählen Sie eine Messstelle aus der Dropdown-Liste, um spezifische Verkehrsstatistiken zu sehen oder erhalten Verkehrsstatistiken über alle Messstellen."></i>
+            </h3>
+        </div>
+        <!-- Erstellung des Map Elements -->
+        <div class="container">
+            <div id="map">{{ m|safe }}</div>
+        </div>
+        <form id="msidForm" class="form-spacing">
+            <label for="msidSelect">Wähle eine Messstelle, um die Verkehrsdynamik zu entdecken:</label>
+            <select id="msidSelect">
+                <!-- Optionen werden durch JavaScript gefüllt -->
+            </select>
+            <button type="button" onclick="fetchAndDisplayPlot()">Anzeigen</button>
+        </form>
+        <form id="combinedForm" class="form-spacing-top">
+            <label for="combinedForm">Oder erhalte einen Überblick über Züri's Herzschlag</label>
+            <button type="button" onclick="fetchCombinedPlot()">Anzeigen</button>
+        </form>
+        <div id="plotContainer" style="width: 100%; margin-top: 20px;"></div>
+        <section class="container">
+          <div class="section-title">
+              <h3>   .
+              </h3>
+              <h3>  . 
+              </h3>
+              <h3>  .
+              </h3>
+          </div>
+    </secti
 
     <!-- Footer -->
     <footer class="custom-footer">
-      <div class="container">
-        <div class="row">
-          <div class="col-md-4">
-            <h5>About</h5>
-            <p>Developed as part of the PM4 at ZHAW. © 2023.</p>
-          </div>
-          <div class="col-md-4">
-            <h5>Contact</h5>
-            <p>Email: schnela5@students.zhaw.ch</p>
-          </div>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5>Über uns</h5>
+                    <p>Entwickelt im Rahmen des <em>PM4 - Big Data Project</em>, Klasse DS21t, im Semester FS2024 an der ZHAW <em>School of Engineering</em>. © 2024.</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Kontakt</h5>
+                    <p>E-Mail: schnela5@students.zhaw.ch</p>
+                </div>
+            </div>
         </div>
-      </div>
     </footer>
-  </body>
+</body>
+<script>
+    window.onload = function() {
+        // Laden der Messstellen beim Initialisieren der Seite
+        fetch('/get_messstellen')
+            .then(response => response.json())
+            .then(data => {
+                const select = document.getElementById('msidSelect');
+                data.messstellen.forEach(msid => {
+                    let option = new Option(msid, msid);
+                    select.appendChild(option);
+                });
+            });
+    }
+
+    function fetchAndDisplayPlot() {
+        const msid = document.getElementById('msidSelect').value;
+        const imgContainer = document.getElementById('plotContainer');
+        imgContainer.innerHTML = '';
+        var img = new Image();
+        img.src = `/get_plot/${msid}`;
+        img.onload = function() {
+            img.classList.add('responsive-plot');  // Stellt sicher, dass das Bild responsiv ist
+            imgContainer.appendChild(img);
+        };
+        img.onerror = function() {
+            imgContainer.innerHTML = 'Plot konnte nicht geladen werden.';
+        };
+    }
+
+    document.addEventListener("DOMContentLoaded", function(){
+      var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+      var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+        return new bootstrap.Tooltip(tooltipTriggerEl)
+      })
+    });
+
+    function fetchCombinedPlot() {
+        const imgContainer = document.getElementById('plotContainer');
+        imgContainer.innerHTML = '';
+        var img = new Image();
+        img.src = `/get_combined_plot/combined`;
+        img.onload = function() {
+            img.classList.add('responsive-plot');  // Ensure the image is responsive
+            imgContainer.appendChild(img);
+        };
+        img.onerror = function() {
+            imgContainer.innerHTML = 'Plot konnte nicht geladen werden.';
+        };
+    }
+</script>
 </html>
