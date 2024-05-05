@@ -1,6 +1,7 @@
 /* Global Settings */
 html {
   height: 100%;
+  margin: 0;
 }
 
 body {
@@ -27,8 +28,10 @@ body {
   color: #fff;             /* Weißer Text für bessere Lesbarkeit */
   padding: 20px 0;         /* Vertikaler Polsterung oben und unten */
   font-size: 16px;         /* Einheitliche Schriftgröße */
-  position: absolute;
+  position: fixed;
   bottom: 0;
+  left: 0;
+  right: 0;
   width: 100%;
 }
 
@@ -36,4 +39,58 @@ body {
   font-weight: bold;       /* Fette Schrift für Überschriften */
   margin-top: 0;           /* Kein zusätzlicher Abstand oben */
   margin-bottom: 15px;     /* Abstand nach der Überschrift */
+}
+
+.responsive-plot {
+  width: 100%;  /* Breite des Bildes auf die Breite des Containers setzen */
+  height: auto; /* Höhe automatisch anpassen */
+}
+
+#plotContainer {
+  min-height: 500px; /* Anpassen basierend auf der erwarteten Höhe des Plots */
+  width: 100%;
+  margin-top: 20px;
+}
+
+img.responsive-plot {
+  width: 100%;
+  height: auto;
+}
+
+.section-title {
+  margin-top: 20px; /* Erhöht den Abstand nach oben */
+  margin-bottom: 20px; /* Optional: Erhöht den Abstand nach unten vor der Karte */
+  color: #57c6c8f6;  /* Heller Türkiston für Markenname */
+}
+
+.bi-info-circle {
+  margin-left: 5px; /* Abstand nach dem Text */
+  font-size: 16px; /* Größe des Icons */
+  cursor: help;
+}
+
+.form-spacing {
+  margin-top: 20px;
+  margin-bottom: 10px;
+  font-size: 18px;
+}
+
+.form-spacing-top {
+  margin-top: 10px;
+  margin-bottom: 20px;
+  font-size: 18px;
+}
+
+button {
+  background-color: #57c6c8f6; /* Blaue Hintergrundfarbe */
+  color: white; /* Weiße Textfarbe */
+  border: none; /* Keine Ränder */
+  padding: 10px 20px; /* Innenabstand */
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+  margin: 4px 2px;
+  cursor: pointer;
+  border-radius: 5px; /* Abgerundete Ecken */
 }
