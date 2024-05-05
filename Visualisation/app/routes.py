@@ -13,12 +13,12 @@ fetching of data for maps and charts, user authentication, and session managemen
 
 import folium
 import os
-
-
 from folium.plugins import HeatMap
 from flask import render_template, request
 from app import app
 from .models import get_traffic_sites, get_number_vehicles
+import sqlite3
+from flask import send_from_directory
 
 # Basispfad zum Repository
 repo_base_path = "/Users/larsschneckenburger/GitHub/Repository/DS-PM4-FS24"
@@ -29,27 +29,6 @@ db_file = os.path.join(repo_base_path, "Datenbank", "DB_PM4.db")
 def index():
     """Render the main page of the application."""
     return render_template('index.html')
-
-@app.route('/map')
-def map():
-    """Render the map page that displays the charging stations."""
-    # Lade die Standortdaten aus der Datenbank
-    standorte_df = get_traffic_sites(db_file)
-
-    # Karte erstellen
-    m = folium.Map(location=[47.3769, 8.5417], zoom_start=12)
-
-    # Füge Marker hinzu
-    for i in range(len(standorte_df)):
-        folium.Marker(
-            location=[standorte_df.iloc[i]['WGS84_Lng'], standorte_df.iloc[i]['WGS84_Lat']],
-            popup=f"MSID: {standorte_df.iloc[i]['MSID']}",
-        ).add_to(m)
-
-    # Karte in HTML umwandeln
-    m = m._repr_html_()
-    return render_template('map.html', m=m)
-
 
 @app.route('/simulator', methods=['GET', 'POST'])
 def simulator():
@@ -93,9 +72,67 @@ def simulator():
         m = m._repr_html_()
         return render_template('simulator.html', m=m)
 
+# Funktion, die eine Karte mit Markern erstellt
+def create_map_with_markers():
+    """Generates a map with markers from database locations."""
+    standorte_df = get_traffic_sites(db_file)
+    m = folium.Map(location=[47.3769, 8.5417], zoom_start=12)
+    for i in range(len(standorte_df)):
+        folium.Marker(
+            location=[standorte_df.iloc[i]['WGS84_Lng'], standorte_df.iloc[i]['WGS84_Lat']],
+            popup=f"MSID: {standorte_df.iloc[i]['MSID']}"
+        ).add_to(m)
+    return m._repr_html_()
 
+# Route für die Map-Seite
+@app.route('/map')
+def map():
+    map_html = create_map_with_markers()
+    return render_template('map.html', m=map_html)
+
+# Route für die Statistics-Seite
 @app.route('/statistics')
 def statistics():
-    """Render the statistics page with charts and data analysis."""
-    return render_template('statistics.html')
+    map_html = create_map_with_markers()
+    return render_template('statistics.html', m=map_html)
+
+
+@app.route('/get_messstellen')
+def get_messstellen():
+    # Verbindung zur Datenbank herstellen
+    conn = sqlite3.connect(db_file)
+    cursor = conn.cursor()
+
+    # SQL-Abfrage ausführen
+    cursor.execute("SELECT DISTINCT MSID FROM Verkehrszählungen")
+    messstellen = cursor.fetchall()  # Ergebnisse holen
+
+    # Ergebnisliste vorbereiten
+    messstellen_list = [msid[0] for msid in messstellen]  # List comprehension, um Tupel in Liste umzuwandeln
+
+    # Ressourcen freigeben
+    cursor.close()
+    conn.close()
+
+    # Messstellen als JSON zurückgeben
+    return jsonify(messstellen=messstellen_list)
+
+@app.route('/get_plot/<msid>')
+def get_plot(msid):
+    plot_folder = os.path.join(repo_base_path, "plots")
+    filepath = os.path.join(plot_folder, f'{msid}.png')
+    if os.path.exists(filepath):
+        return send_from_directory(plot_folder, f'{msid}.png')
+    else:
+        return "Plot nicht gefunden", 404
+
+@app.route('/get_combined_plot/combined')
+def get_combined_plot():
+    plot_folder = os.path.join(repo_base_path, "plots")
+    filepath = os.path.join(plot_folder, 'combined.png')
+    if os.path.exists(filepath):
+        return send_from_directory(plot_folder, 'combined.png')
+    else:
+        return "Plot nicht gefunden", 404
+
 
