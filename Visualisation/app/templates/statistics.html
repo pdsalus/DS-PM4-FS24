@@ -27,10 +27,10 @@
                         <a href="/map" class="nav-link"> Karte </a>
                     </li>
                     <li class="nav-item">
-                        <a href="/simulator" class="nav-link"> Simulator </a>
+                        <a href="/simulator" class="nav-link"> Verkehrssimulator </a>
                     </li>
                     <li class="nav-item">
-                        <a href="#" class="nav-link active"> Statistiken </a>
+                        <a href="#" class="nav-link active"> Verkehrsstatistiken </a>
                     </li>
                 </ul>
             </div>
@@ -55,13 +55,23 @@
             </select>
             <button type="button" onclick="fetchAndDisplayPlot()">Anzeigen</button>
         </form>
-        <form id="combinedForm" class="form-spacing-top">
-            <label for="combinedForm">Oder erhalte einen Überblick über Züri's Herzschlag</label>
+        <form id="comparedForm" class="form-spacing-top">
+          <label for="comparedForm">Vergleiche zwei Messstellen miteinander:</label>
+          <select id="msidSelect1">
+          </select>  
+          <select id="msidSelect2">
+          </select>
+          <button type="button" onclick="fetchComparedPlot()">Anzeigen</button>
+        </form>
+        <form id="combinedForm" class="form-spacing">
+            <label for="combinedForm">Erhalte einen Überblick über Züri's Herzschlag</label>
             <button type="button" onclick="fetchCombinedPlot()">Anzeigen</button>
         </form>
         <div id="plotContainer" style="width: 100%; margin-top: 20px;"></div>
         <section class="container">
           <div class="section-title">
+              <h3>   .
+              </h3>
               <h3>   .
               </h3>
               <h3>  . 
@@ -93,14 +103,19 @@
         fetch('/get_messstellen')
             .then(response => response.json())
             .then(data => {
-                const select = document.getElementById('msidSelect');
+                const select1 = document.getElementById('msidSelect');
+                const select2 = document.getElementById('msidSelect1');
+                const select3 = document.getElementById('msidSelect2');
                 data.messstellen.forEach(msid => {
-                    let option = new Option(msid, msid);
-                    select.appendChild(option);
+                    let option1 = new Option(msid, msid);
+                    let option2 = new Option(msid, msid);
+                    let option3 = new Option(msid, msid);
+                    select1.appendChild(option1);
+                    select2.appendChild(option2);
+                    select3.appendChild(option3);
                 });
             });
-    }
-
+    };
     function fetchAndDisplayPlot() {
         const msid = document.getElementById('msidSelect').value;
         const imgContainer = document.getElementById('plotContainer');
@@ -136,5 +151,22 @@
             imgContainer.innerHTML = 'Plot konnte nicht geladen werden.';
         };
     }
+
+    function fetchComparedPlot() {
+        const msid1 = document.getElementById('msidSelect1').value;
+        const msid2 = document.getElementById('msidSelect2').value;
+        const imgContainer = document.getElementById('plotContainer');
+        imgContainer.innerHTML = '';
+        var img = new Image();
+        img.src = `/get_compared_plot/${msid1}_${msid2}`;
+        img.onload = function() {
+            img.classList.add('responsive-plot');
+            imgContainer.appendChild(img);
+        };
+        img.onerror = function() {
+            imgContainer.innerHTML = 'Vergleichsplot konnte nicht geladen werden.';
+        };
+    }
+
 </script>
 </html>
