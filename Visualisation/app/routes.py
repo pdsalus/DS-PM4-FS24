@@ -13,12 +13,21 @@ fetching of data for maps and charts, user authentication, and session managemen
 
 import folium
 import os
+import pandas as pd
 from folium.plugins import HeatMap
 from flask import render_template, request
+from markupsafe import Markup
+from flask import jsonify
 from app import app
 from .models import get_traffic_sites, get_number_vehicles
+from .stat_processing import load_data, plot_data_for_msid
 import sqlite3
 from flask import send_from_directory
+from flask import abort
+from joblib import load
+from tensorflow.keras.models import load_model
+from datetime import datetime
+from tensorflow.keras.losses import MeanSquaredError
 
 # Basispfad zum Repository
 repo_base_path = "/Users/larsschneckenburger/GitHub/Repository/DS-PM4-FS24"
