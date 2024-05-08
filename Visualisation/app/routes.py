@@ -29,10 +29,14 @@ from tensorflow.keras.models import load_model
 from datetime import datetime
 from tensorflow.keras.losses import MeanSquaredError
 
-# Basispfad zum Repository
-repo_base_path = "/Users/larsschneckenburger/GitHub/Repository/DS-PM4-FS24"
-db_file = os.path.join(repo_base_path, "Datenbank", "DB_PM4.db")
 
+# Basispfad zum Repository
+repo_base_path = "C:/Users/Colly/OneDrive - ZHAW/Desktop/zhaw/2406_Semester 6.0/pm4 big data/DS-PM4-FS24-main"
+db_file = os.path.join(repo_base_path, "Datenbank", "DB_PM4.db")
+model_path = os.path.join(repo_base_path, "Model","Model 2", "modell_verkehrsprognose_zh.h5")
+preprocessor_path = os.path.join(repo_base_path, "Model", "Model 2", "preprocessor.joblib")
+
+mse_loss = MeanSquaredError()
 
 @app.route('/')
 def index():
@@ -62,7 +66,7 @@ def simulator():
         zeit = f"{stunde}:00:00"
 
         # Lade die Standortdaten aus der Datenbank
-        verkehrsdichte_df = get_number_vehicles(db_file, datum, zeit)
+        verkehrsdichte_df = get_number_vehicles(db_file, datum, zeit, model_path, preprocessor_path)
 
         # Karte erstellen
         m = folium.Map(location=[47.3769, 8.5417], zoom_start=12)
@@ -144,4 +148,13 @@ def get_combined_plot():
     else:
         return "Plot nicht gefunden", 404
 
-
+@app.route('/get_compared_plot/<msid1>_<msid2>')
+def get_compared_plot(msid1, msid2):
+    plot_folder = os.path.join(repo_base_path, "plots")
+    # Assuming the plot filename follows the format "MSID1_MSID2.png"
+    filename = f'{msid1}_{msid2}.png'
+    filepath = os.path.join(plot_folder, filename)
+    if os.path.exists(filepath):
+        return send_from_directory(plot_folder, filename)
+    else:
+        return jsonify({"error": "Plot not found"}), 404
