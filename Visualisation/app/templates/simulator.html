@@ -1,25 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
+<head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>DriveZH</title>
-
     <!-- Bootstrap CSS -->
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-      integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN"
-      crossorigin="anonymous"
-    />
-
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
     <!-- Custom CSS -->
-    <link
-      rel="stylesheet"
-      href="{{ url_for('static', filename='css/styles.css') }}"
-    />
-  </head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
   <body>
     <!-- Navigationsleiste -->
     <nav
@@ -43,13 +35,13 @@
         <div class="collapse navbar-collapse" id="navbarNav">
           <ul class="navbar-nav">
             <li class="nav-item">
-              <a href="/map" class="nav-link"> Map </a>
+              <a href="/map" class="nav-link"> Karte </a>
             </li>
             <li class="nav-item">
-              <a href="#" class="nav-link active"> Simulator </a>
+              <a href="#" class="nav-link active"> Verkehrssimulator </a>
             </li>
             <li class="nav-item">
-              <a href="/statistics" class="nav-link"> Statistics </a>
+              <a href="/statistics" class="nav-link"> Verkehrsstatistiken </a>
             </li>
           </ul>
         </div>
@@ -59,7 +51,11 @@
     <!-- Main Content -->
     <div id="content-wrap">
       <section class="container">
-        <h3>Verkehrsstandorte in Zürich</h3>
+        <div class="section-title">
+            <h3> Züri's Verkehrspuls – Historie trifft Zukunft
+                <i class="bi bi-info-circle" data-bs-toggle="tooltip" data-bs-placement="right" title="Generiere rückblickende oder zukünftige Verkehrsprognosen, indem du Jahr, Monat, Tag und Stunde auswählst. Historische Werte basieren auf Daten von Open Data Stadt Zürich. Für zukünftige Prognosen wurde ein spezifisches Modell von uns trainiert, das auf Verkehrszählungen an verschiedenen Messstellen, Umweltdaten sowie weiteren Informationen zu Feiertagen, Ferien und Ereignissen basiert – allesamt bezogen von Open Data Stadt Zürich. Entdecke die Verkehrsdynamik zu jedem gewünschten Zeitpunkt."></i>
+            </h3>
+        </div>
         <form action="{{ url_for('simulator') }}" method="post">
           <!-- Jahr Auswählen -->
           <label for="year-select">Jahr:</label>
@@ -169,7 +165,7 @@
           </select>
 
           <!-- Submit Button -->
-          <button type="submit">Submit</button>
+          <button type="submit">Anzeigen</button>
         </form>
       </section>
       <!-- Erstellung des Map Elements -->
@@ -183,12 +179,12 @@
       <div class="container">
         <div class="row">
           <div class="col-md-4">
-            <h5>About</h5>
-            <p>Developed as part of the PM4 at ZHAW. © 2023.</p>
+            <h5>Über uns</h5>
+              <p>Entwickelt im Rahmen des <em>PM4 - Big Data Project</em>, Klasse DS21t, an der ZHAW <em>School of Engineering</em>. © FS2024.</p>
           </div>
           <div class="col-md-4">
-            <h5>Contact</h5>
-            <p>Email: schnela5@students.zhaw.ch</p>
+            <h5>Kontakt</h5>
+            <p>E-Mail: schnela5@students.zhaw.ch</p>
           </div>
         </div>
       </div>
