@@ -20,7 +20,6 @@ from markupsafe import Markup
 from flask import jsonify
 from app import app
 from .models import get_traffic_sites, get_number_vehicles
-from .stat_processing import load_data, plot_data_for_msid
 import sqlite3
 from flask import send_from_directory
 from flask import abort
