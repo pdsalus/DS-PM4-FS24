@@ -39,8 +39,25 @@ mse_loss = MeanSquaredError()
 
 @app.route('/')
 def index():
-    """Render the main page of the application."""
-    return render_template('index.html')
+    now = datetime.now()
+    datum = now.strftime('%Y-%m-%d')
+    zeit = now.strftime('%H:00:00')  # Stunde mit Null Minuten und Sekunden
+
+    verkehrsdichte_df = get_number_vehicles(db_file, datum, zeit, model_path, preprocessor_path)
+    
+    # Erstelle die Heatmap (ähnlich wie in der simulator.html Route)
+    m = folium.Map(location=[47.3769, 8.5417], zoom_start=12)
+    for i in range(len(verkehrsdichte_df)):
+        folium.Marker(
+            location=[verkehrsdichte_df.iloc[i]['WGS84_Lng'], verkehrsdichte_df.iloc[i]['WGS84_Lat']],
+            popup=f"MSID: {verkehrsdichte_df.iloc[i]['MSID']}, AnzFahrzeuge: {verkehrsdichte_df.iloc[i]['AnzFahrzeuge']}",
+        ).add_to(m)
+    HeatMap(verkehrsdichte_df[['WGS84_Lng', 'WGS84_Lat', 'AnzFahrzeuge']].values).add_to(m)
+
+    m = m._repr_html_()  # Konvertiere die Karte in eine HTML-Darstellung
+
+    return render_template('index.html', m=m)
+
 
 @app.route('/simulator', methods=['GET', 'POST'])
 def simulator():
