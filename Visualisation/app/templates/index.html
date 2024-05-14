@@ -62,23 +62,33 @@
     <!-- Main Section -->
     <section class="container">
       <div class="section-title">
-        <h3> Züri's pulsierender Verkehr
+        <h3> Willkommen bei DriveZH Züri's pulsierender Verkehr
             <i class="bi bi-info-circle" data-bs-toggle="tooltip" data-bs-placement="right" title="Diese Karte präsentiert eine Echtzeit-Verkehrsprognose, die durch ein neuronales Netzwerk erzeugt wird. Das Modell wurde mit Verkehrsdaten seit 2012 trainiert und liefert Vorhersagen für die Anzahl der Fahrzeuge pro Stunde, basierend auf dem aktuellen Datum und der aktuellen Uhrzeit. Es nutzt Merkmale wie Uhrzeit, Wochentag und historische Verkehrsmuster, um die Vorhersagegenauigkeit zu erhöhen. Die Prognosen werden fortlaufend aktualisiert, um die aktuellsten Verkehrsinformationen zu bieten."></i>
         </h3>
-      </div>
-      <div id="map">{{ m|safe }}</div>
-      <div class="section-title">
-        <h3> Willkommen bei DriveZH </h3>
       </div>
       <p>DriveZH ist ein innovatives Projekt, das im Rahmen des Moduls PM4 - Big Data Project während des Semesters FS2024 an der ZHAW School of Engineering von Studierenden der Klasse DS21t entwickelt wurde.</p>
       <p>Das Hauptziel von DriveZH ist es, den Verkehr in Zürich zu modellieren und zu simulieren, um ein tiefgreifendes Verständnis des Verkehrsgeschehens zu erlangen. Wir nutzen öffentlich zugängliche Verkehrszählungsdaten der Stadt Zürich, die seit 2012 gesammelt wurden, ergänzt durch weitere Datensätze zu Ereignissen und Umweltdaten.</p>
       <p>Das Herzstück von DriveZH ist ein neuronales Netzwerk, das speziell darauf trainiert wurde, Verkehrsdaten zu interpretieren und Vorhersagen zu treffen. Das Modell wurde durch Anpassung verschiedener Hyperparameter optimiert, um die beste Leistung zu gewährleisten. Es lernt aus Mustern in den historischen Daten, um Verkehrsflüsse für spezifische Zeiten und Bedingungen vorherzusagen.</p>
+      <p>Die Plattform bietet verschiedene Funktionalitäten, um die Nutzung der Verkehrsdaten zu maximieren:</p>
       <ul>
-        <li><strong>Karte:</strong> Zeigt alle Verkehrsmessstellen in Zürich.</li>
-        <li><strong>Verkehrssimulator:</strong> Ermöglicht Benutzern, historische und zukünftige Verkehrsprognosen für alle Messstellen zu erstellen. Historische Daten werden direkt aus der Datenbank abgerufen, während zukünftige Prognosen durch das Modell berechnet werden.</li>
-       <li><strong>Verkehrsstatistiken:</strong> Benutzer können spezifische Messstellen auswählen, um detaillierte Verkehrsstatistiken zu erhalten oder einen Überblick über alle Messstellen zu bekommen.</li>
+        <li><strong>Startseite:</strong> Präsentiert die aktuelle Verkehrsprognose für die jeweilige Stunde und das aktuelle Datum. Diese Ansicht bietet einen schnellen Überblick über die momentane Verkehrslage in Zürich.</li>
+        <li><strong>Karte:</strong> Zeigt alle Verkehrsmessstellen in Zürich an. Benutzer können Details zu den einzelnen Verkehrskontenpunkten abrufen.</li>
+        <li><strong>Verkehrssimulator:</strong> Ermöglicht Benutzern, historische und zukünftige Verkehrsprognosen für alle Messstellen zu erstellen. Historische Daten werden direkt aus der Datenbank abgerufen, während zukünftige Prognosen durch unser Modell berechnet werden.</li>
+        <li><strong>Verkehrsstatistiken:</strong> Bietet die Möglichkeit, spezifische Messstellen auszuwählen und detaillierte Verkehrsstatistiken zu erhalten. Zudem können Benutzer Vergleiche zwischen verschiedenen Messstellen anstellen oder einen Überblick über alle Messstellen bekommen.</li>
       </ul>
       <p>Diese Plattform dient als Werkzeug für Stadtplaner, Verkehrsanalysten und die interessierte Öffentlichkeit, um Einblicke in Verkehrstrends zu gewinnen und fundierte Entscheidungen über städtische Mobilitätsstrategien zu treffen.</p>
+      <div class="section-title">
+        <h3> Züri's pulsierender Verkehr </h3>
+      </div>
+      <div class="current-time-display">
+        <h4>Stündliches Verkehrsupdate: <strong><span id="current-date"></span>,</strong> <strong><span id="current-date"></span></strong> <strong><span id="current-time"></span>:00 Uhr</strong> </h4>
+      </div>
+      <script>
+        // JavaScript to display the current date and time
+        document.getElementById('current-date').textContent = new Date().toLocaleDateString('de-CH');
+        document.getElementById('current-time').textContent = new Date().getHours();
+      </script>
+      <div id="map">{{ m|safe }}</div>
       <p>.</p>
       <p>.</p>
       <p>.</p>
