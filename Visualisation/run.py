@@ -3,17 +3,26 @@
 """
 Run Program
 
-Created on Mon Oct 16 18:17:00 2023
+Erstellt: 16. Oktober 2023
+Autor: Lars Schneckenburger
 
-@author: larsschneckenburger
+Beschreibung:
+Dieses Skript startet den Webserver für die Flask-basierte Webanwendung,
+die im Modul `app` definiert ist. Der Server wird im Produktionsmodus gestartet,
+wobei der Debug-Modus standardmäßig deaktiviert ist.
+
+Verwendung:
+Das Skript sollte direkt ausgeführt werden. Bei Ausführung in einer Entwicklungsumgebung
+kann der Debug-Modus manuell aktiviert werden, indem `debug=True` gesetzt wird.
 """
 
-# Importing the Flask application instance from the app module
+# Importiert die Flask-Instanz aus dem Modul `app`.
 from app import app
 
-# This block ensures that the script runs only when executed directly,
-# and not when imported as a module.
+# Überprüft, ob das Skript direkt ausgeführt wird, um sicherzustellen, dass es nicht versehentlich
+# als Modul in einem anderen Skript ausgeführt wird. Dies schützt vor unerwünschten Nebeneffekten
+# durch automatisches Ausführen des Servers.
 if __name__ == "__main__":
-    # Starts the Flask application server
-    # 'debug=True' enables the debugger and reloader during development.
-    app.run(debug=True)
+    # Startet den Flask-Server im Produktionsmodus.
+    # Der Debug-Modus ist deaktiviert, um Sicherheit und Performance in der Produktionsumgebung zu gewährleisten.
+    app.run(debug=False)
