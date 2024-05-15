@@ -1,33 +1,38 @@
-/* Global Settings */
+/* Globale Einstellungen */
+/* Stellt die volle Höhe ein und entfernt den Standardrand für das HTML-Element. */
 html {
   height: 100%;
   margin: 0;
 }
 
+/* Grundlegende Stilisierung für das body-Element, nutzt Flexbox für eine vertikale Anordnung der Kindelemente,
+   und stellt sicher, dass der Körper mindestens so hoch wie der Viewport ist. */
 body {
   display: flex;
   flex-direction: column;
-  min-height: 100vh; /* Use viewport height to ensure the footer sticks at the bottom */
+  min-height: 100vh;
   margin: 0;
 }
 
+/* Flexibler Container für den Inhalt, der oben an den Inhalt und unten an die Fusszeile angrenzt.
+   Füllt den verfügbaren Raum und sorgt für einen ausreichenden Abstand zum Fussbereich. */
 .content-wrap {
   flex: 1;
-  padding-bottom: 60px; /* Equal or larger than footer's height */
+  padding-bottom: 60px;
 }
 
-/* Kombinierte Stilvorgaben für die Navbar */
+/* Stilisierung der Navigationsleiste mit dunklem Hintergrund und einer helleren, grösseren Schrift für den Markennamen. */
 .navbar-dark .navbar-brand {
-  color: #8bdee0;  /* Heller Türkiston für Markenname */
-  font-size: 40px; /* Größere Schrift für die Markierung */
+  color: #8bdee0;
+  font-size: 40px;
 }
 
-/* Footer */
+/* Fest positionierte Fusszeile, die am unteren Rand des Viewports fixiert ist,
+   mit dunklem Hintergrund und heller Textfarbe für Kontrast. */
 .custom-footer {
-  background-color: #333;  /* Dunkler Hintergrund */
-  color: #fff;             /* Weißer Text für bessere Lesbarkeit */
-  padding: 20px 0;         /* Vertikaler Polsterung oben und unten */
-  font-size: 16px;         /* Einheitliche Schriftgröße */
+  background-color: #333;
+  color: #fff;
+  padding: 20px 0;
   position: fixed;
   bottom: 0;
   left: 0;
@@ -35,62 +40,73 @@ body {
   width: 100%;
 }
 
+/* Stilisierung für die Überschriften in der Fusszeile mit Fettdruck und angepassten Margins für optische Klarheit. */
 .custom-footer h5 {
-  font-weight: bold;       /* Fette Schrift für Überschriften */
-  margin-top: 0;           /* Kein zusätzlicher Abstand oben */
-  margin-bottom: 15px;     /* Abstand nach der Überschrift */
+  font-weight: bold;
+  margin-top: 0;
+  margin-bottom: 15px;
 }
 
+/* Ermöglicht, dass Bilder innerhalb des Containers sich responsiv verhalten, also ihre Grösse an den Container anpassen,
+   während das Seitenverhältnis beibehalten wird. */
 .responsive-plot {
-  width: 100%;  /* Breite des Bildes auf die Breite des Containers setzen */
-  height: auto; /* Höhe automatisch anpassen */
+  width: 100%;
+  height: auto;
 }
 
+/* Spezifische Einstellungen für den Container, der Diagramme beinhaltet, mit Mindesthöhe und voller Breite. */
 #plotContainer {
-  min-height: 500px; /* Anpassen basierend auf der erwarteten Höhe des Plots */
+  min-height: 500px;
   width: 100%;
   margin-top: 20px;
 }
 
+/* Zusätzliche Regeln für responsive Bilder, um Konsistenz zu gewährleisten. */
 img.responsive-plot {
   width: 100%;
   height: auto;
 }
 
+/* Farbgestaltung und Margins für Titel in Sektionen zur visuellen Trennung und Betonung. */
 .section-title {
-  margin-top: 20px; /* Erhöht den Abstand nach oben */
-  margin-bottom: 20px; /* Optional: Erhöht den Abstand nach unten vor der Karte */
-  color: #57c6c8f6;  /* Heller Türkiston für Markenname */
+  margin-top: 20px;
+  margin-bottom: 20px;
+  color: #57c6c8f6;
 }
 
+/* Kleine Symbol-Elemente neben Texten zur Darstellung von Zusatzinformationen, klickbar für mehr Details. */
 .bi-info-circle {
-  margin-left: 5px; /* Abstand nach dem Text */
-  font-size: 16px; /* Größe des Icons */
+  margin-left: 5px;
+  font-size: 16px;
   cursor: help;
 }
 
+/* Standardisierte Formularabstände für oberen und unteren Rand sowie Schriftgrösse, um die Lesbarkeit zu erhöhen. */
 .form-spacing {
   margin-top: 20px;
   margin-bottom: 10px;
   font-size: 18px;
 }
 
+/* Spezielle Formularabstände nur für den oberen Rand, um eine visuelle Konsistenz zu wahren. */
 .form-spacing-top {
   margin-top: 10px;
   margin-bottom: 20px;
   font-size: 18px;
 }
 
+/* Stilisierung der Schaltflächen mit einer hellblauen Hintergrundfarbe, weissen Texten,
+   und abgerundeten Ecken ohne Ränder für eine moderne Optik und angenehme Bedienung. */
 button {
-  background-color: #57c6c8f6; /* Blaue Hintergrundfarbe */
-  color: white; /* Weiße Textfarbe */
-  border: none; /* Keine Ränder */
-  padding: 10px 20px; /* Innenabstand */
+  background-color: #57c6c8f6;
+  color: white;
+  border: none;
+  padding: 10px 20px;
   text-align: center;
   text-decoration: none;
   display: inline-block;
   font-size: 16px;
   margin: 4px 2px;
   cursor: pointer;
-  border-radius: 5px; /* Abgerundete Ecken */
+  border-radius: 5px;
 }

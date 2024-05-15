@@ -3,7 +3,6 @@
 """
 Init File
 
-Autor: Lars Schneckenburger
 
 Dieses Skript initialisiert die Flask-Anwendung. Es erstellt eine Instanz der Flask-Klasse,
 die als zentrales Objekt für die Anwendung dient. Nachdem diese Instanz erstellt wurde,
