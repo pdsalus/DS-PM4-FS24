@@ -3,10 +3,7 @@
 """
 Routes
 
-Erstellt: 16. Oktober 2023
-Autor: Lars Schneckenburger
 
-Beschreibung:
 Definiert die Routing-Logik für die E-Drive Flask-Webanwendung. Das Routing umfasst die Darstellung von Seiten,
 das Abrufen von Daten für Karten und Diagramme, die Benutzerauthentifizierung und die Sitzungsverwaltung.
 """

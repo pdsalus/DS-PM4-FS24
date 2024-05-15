@@ -3,26 +3,27 @@
 """
 Init File
 
-This script initializes the Flask application. It creates an instance of the Flask 
-class which acts as the central object for the application. After creating this instance, 
-it imports the routes from the 'routes' module, which are the different URLs that the 
-application implements and responds to.
+Autor: Lars Schneckenburger
 
-@author: larsschneckenburger
+Dieses Skript initialisiert die Flask-Anwendung. Es erstellt eine Instanz der Flask-Klasse,
+die als zentrales Objekt für die Anwendung dient. Nachdem diese Instanz erstellt wurde,
+werden die Routen aus dem Modul 'routes' importiert, welche die verschiedenen URLs
+darstellen, auf die die Anwendung reagiert.
 """
 
-# Importing the Flask class from the flask package
+# Import der Flask-Klasse aus dem Flask-Paket
 from flask import Flask
 import os
 
+# Erstellen eines zufälligen Geheimschlüssels für die Sitzungsverwaltung
 secret_key = os.urandom(16)
 
-# Creating an instance of the Flask class
-# This instance acts as the WSGI application and is the central object of our Flask application
+# Erstellen einer Instanz der Flask-Klasse
+# Diese Instanz fungiert als WSGI-Anwendung und ist das zentrale Objekt unserer Flask-Anwendung
 app = Flask(__name__)
-app.secret_key = secret_key
+app.secret_key = secret_key  # Setzen des Geheimschlüssels für sichere Client-Sitzungen
 
-# Importing the routes module
-# This import is placed here to avoid circular imports, as routes also need to import the 'app' instance
-# The routes module contains the different URL rules the application will respond to
+# Import des Routenmoduls
+# Dieser Import befindet sich hier, um zirkuläre Importe zu vermeiden, da 'routes' ebenfalls die 'app'-Instanz importieren muss
+# Das Modul 'routes' enthält die verschiedenen URL-Regeln, auf die die Anwendung reagieren wird
 from app import routes

@@ -3,15 +3,11 @@
 """
 Run Program
 
-Erstellt: 16. Oktober 2023
-Autor: Lars Schneckenburger
 
-Beschreibung:
 Dieses Skript startet den Webserver für die Flask-basierte Webanwendung,
 die im Modul `app` definiert ist. Der Server wird im Produktionsmodus gestartet,
 wobei der Debug-Modus standardmäßig deaktiviert ist.
 
-Verwendung:
 Das Skript sollte direkt ausgeführt werden. Bei Ausführung in einer Entwicklungsumgebung
 kann der Debug-Modus manuell aktiviert werden, indem `debug=True` gesetzt wird.
 """
