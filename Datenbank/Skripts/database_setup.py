@@ -4,11 +4,13 @@
 Datenbank Setup
 
 
-Created on Tue Mar 19 21:09:00 2024
-
-@author: larsschneckenburger
+Dieses Skript definiert die Datenbankstruktur und die Datenmodelle für eine Anwendung, die
+Verkehrs- und Umweltdaten in einer SQLite-Datenbank unter Verwendung des Pony ORM Frameworks
+speichert. Die Struktur umfasst mehrere Entitäten, die über Primär- und Fremdschlüsselbeziehungen
+miteinander verbunden sind.
 """
 
+# Import der benötigten Bibliotheken
 import os
 from datetime import date, datetime, time
 from pony.orm import *
@@ -24,6 +26,7 @@ db = Database()
 
 # Definition der Entitäten
 class Standorte(db.Entity):
+    """Eine Entität, die einen Messstandort repräsentiert."""
     StandortID = PrimaryKey(str)  # Primärschlüssel
     StandortName = Required(str)
     Strasse = Required(str)
@@ -35,16 +38,19 @@ class Standorte(db.Entity):
     Umweltdaten = Set('Umweltdaten')  # Set von Umweltdaten
 
 class Messgruppe(db.Entity):
+    """Eine Entität, die eine Gruppe von Messstellen repräsentiert."""
     Knummer = PrimaryKey(int)  # Primärschlüssel
     Kname = Required(str)
     Messstelle = Set('Messstellen')  # Set von Messstellen
 
 class Zählstellen(db.Entity):
+    """Eine Entität, die eine Verkehrszählstelle repräsentiert."""
     ZSID = PrimaryKey(str)  # Primärschlüssel
     ZSName = Required(str)
     Messstelle = Set('Messstellen')  # Set von Messstellen
 
 class Messstellen(db.Entity):
+    """Eine Entität, die eine einzelne Messstelle innerhalb einer Zählstelle repräsentiert."""
     MSID = PrimaryKey(str)  # Primärschlüssel
     Hoehe = Optional(str)
     Richtung = Optional(str)
@@ -59,6 +65,7 @@ class Messstellen(db.Entity):
     Verkehrszählung = Set('Verkehrszählungen')  # Set von Verkehrszählungen
 
 class Verkehrszählungen(db.Entity):
+    """Eine Entität, die eine einzelne Verkehrszählung an einer Messstelle repräsentiert."""
     MessungID = PrimaryKey(str)  # Primärschlüssel
     MessungDatum = Required(date)
     MessungZeit = Required(time)
@@ -68,6 +75,7 @@ class Verkehrszählungen(db.Entity):
     MSID = Required(Messstellen)  # Fremdschlüssel, verweist auf Messstellen
 
 class Umweltdaten(db.Entity):
+    """Eine Entität, die Umweltdaten zu einem bestimmten Zeitpunkt an einem Standort repräsentiert."""
     MessungID = PrimaryKey(str)  # Primärschlüssel
     MessungDatum = Required(date)
     MessungZeit = Optional(time)
@@ -79,6 +87,7 @@ class Umweltdaten(db.Entity):
     StandortID = Required(Standorte)  # Fremdschlüssel, verweist auf Standorte
 
 class Ereignisse(db.Entity):
+    """Eine Entität, die besondere Ereignisse wie beispielsweise Schulferien repräsentiert."""
     EreignisID = PrimaryKey(str)  # Primärschlüssel
     StartDatum = Required(datetime)
     EndDatum = Required(datetime)
@@ -86,6 +95,12 @@ class Ereignisse(db.Entity):
 
 # Datenbank an eine physische SQLite-Datei binden und das Mapping generieren
 def bind_and_generate_mapping(db_file):
+    """
+    Bindet die Datenbank an eine physische SQLite-Datei und generiert das Schema.
+
+    Parameter:
+    db_file (str): Der Pfad zur SQLite-Datenbankdatei.
+    """
     db.bind(provider='sqlite', filename=db_file, create_db=True)
     db.generate_mapping(create_tables=True)
 

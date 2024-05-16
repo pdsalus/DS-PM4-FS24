@@ -1,11 +1,17 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Created on Tue Mar 19 21:50:25 2024
+Loader Verkehrszählung
 
-@author: larsschneckenburger
+
+Dieses Skript ist für die Automatisierung des Downloads und der Verarbeitung einer Serie von Verkehrsdaten-CSVs,
+die von der Stadt Zürich bereitgestellt werden, verantwortlich. Es speichert die Daten in einer SQLite-Datenbank
+für spätere Analysen. Der Prozess beinhaltet das Herunterladen, die Datenbereinigung und das Laden der Daten
+in strukturierte Tabellen unter Verwendung von ORM (Object-Relational Mapping).
+
 """
 
+# Import der benötigten Bibliotheken
 import requests
 import os
 import pandas as pd
@@ -13,22 +19,22 @@ from pony.orm import db_session, commit
 from datetime import date, datetime, time
 import logging
 
-from database_setup import *
+from database_setup import *  # Importiere Datenbankkonfiguration und Hilfsfunktionen
 
-# Konfiguration
+# Konfiguration der Datei- und Datenbankpfade
 repo_base_path = "/Users/larsschneckenburger/GitHub/Repository/DS-PM4-FS24/"
 temp_csv_dir = os.path.join(repo_base_path, "Datenbank", "temp")
 log_file_path = os.path.join(repo_base_path, "Datenbank", "log", "daten_import_log.txt")
 db_file_path = os.path.join(repo_base_path, 'Datenbank', 'DB_PM4.db')
 
-# Stelle sicher, dass der temporäre Ordner existiert
+# Stelle sicher, dass der temporäre Ordner für heruntergeladene CSVs existiert
 os.makedirs(temp_csv_dir, exist_ok=True)
 
-# Logging konfigurieren
+# Logging-Konfiguration für Überwachung und Debugging
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s', filename=log_file_path, filemode='a')
 logger = logging.getLogger()
 
-# Datenbank binden und Mapping generieren
+# Initialisiere die Datenbankverbindung und das ORM-Mapping
 bind_and_generate_mapping(db_file_path)
 
 # Liste der CSV-Datei-URLs
@@ -50,22 +56,30 @@ csv_urls = [
 
 
 
-# Funktion, um die CSV-Datei herunterzuladen und in die Datenbank zu laden
 def process_csv(url):
-    temp_csv_path = os.path.join(temp_csv_dir, os.path.basename(url))
-    # CSV herunterladen
-    print(f"\nDownload {temp_csv_path}")
-    download_csv(url, temp_csv_path)
-    print("Download completed")
-    # Daten in die DB laden
-    print("Load Data to DB")
-    load_data_to_db(temp_csv_path)
-    print("Data in DB")
-    # Temporäre Datei löschen
-    os.remove(temp_csv_path)
+    """
+    Prozessiert eine einzelne CSV-Datei: Download, Laden in die DB und Löschen der temporären Datei.
 
-# Funktion, um die CSV-Datei herunterzuladen
+    Parameter:
+    url (str): Die URL der CSV-Datei.
+    """
+    temp_csv_path = os.path.join(temp_csv_dir, os.path.basename(url))
+    print(f"\nDownload {temp_csv_path}")
+    download_csv(url, temp_csv_path)  # Herunterladen der CSV
+    print("Download completed")
+    print("Load Data to DB")
+    load_data_to_db(temp_csv_path)  # Daten in die Datenbank laden
+    print("Data in DB")
+    os.remove(temp_csv_path)  # Temporäre Datei löschen
+
 def download_csv(url, path):
+    """
+    Lädt eine CSV-Datei von einer URL herunter und speichert sie an einem lokalen Pfad.
+
+    Parameter:
+    url (str): Die URL der Datei.
+    path (str): Der lokale Speicherpfad.
+    """
     response = requests.get(url)
     if response.status_code == 200:
         with open(path, 'wb') as f:
@@ -75,8 +89,15 @@ def download_csv(url, path):
         logger.error("Fehler beim Herunterladen der CSV-Datei. Statuscode: {}".format(response.status_code))
 
 
+
 # Funktion, um Daten aus der CSV-Datei in die Datenbank zu laden
 def load_data_to_db(csv_file):
+    """
+    Lädt Daten aus einer CSV-Datei in die Datenbank.
+
+    Parameter:
+    csv_file (str): Der Pfad zur CSV-Datei.
+    """
     # CSV-Datei mit pandas lesen
     df = pd.read_csv(csv_file)
     

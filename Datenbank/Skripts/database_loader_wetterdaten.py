@@ -1,11 +1,17 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Created on Tue Mar 19 21:50:25 2024
+Loader Wetterdaten
 
-@author: larsschneckenburger
+Beschreibung:
+Dieses Skript dient dem automatisierten Herunterladen, Verarbeiten und Speichern von Umweltdaten,
+die stündlich von verschiedenen Standorten in Zürich erfasst werden. Es lädt die Daten aus CSV-Dateien
+und ergänzende Standortinformationen aus einer JSON-Datei, verarbeitet diese und speichert sie in einer SQLite-Datenbank.
+Die Daten umfassen Messungen wie Temperatur, Luftfeuchtigkeit usw., die für Umweltüberwachungen wichtig sind.
+
 """
 
+# Import der benötigten Bibliotheken
 import requests
 import os
 import json
@@ -16,23 +22,23 @@ import logging
 
 from database_setup import *
 
-# Konfiguration
+# Konfiguration der Pfade und Dateien
 repo_base_path = "/Users/larsschneckenburger/GitHub/Repository/DS-PM4-FS24/"
 temp_dir = os.path.join(repo_base_path, "Datenbank", "temp")
 log_file_path = os.path.join(repo_base_path, "Datenbank", "log", "daten_import_log.txt")
 db_file_path = os.path.join(repo_base_path, 'Datenbank', 'DB_PM4.db')
 
-# Stelle sicher, dass der temporäre Ordner existiert
+# Sicherstellung der Existenz des temporären Ordners
 os.makedirs(temp_dir, exist_ok=True)
 
-# Logging konfigurieren
+# Konfiguration des Logging
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s', filename=log_file_path, filemode='a')
 logger = logging.getLogger()
 
-# Datenbank binden und Mapping generieren
+# Binden der Datenbank und Generieren des Mappings
 bind_and_generate_mapping(db_file_path)
 
-# Liste der CSV-Datei-URLs
+# URLs der CSV-Dateien mit Umweltdaten
 csv_urls = [
     "https://data.stadt-zuerich.ch/dataset/ugz_meteodaten_stundenmittelwerte/download/ugz_ogd_meteo_h1_2024.csv",
     "https://data.stadt-zuerich.ch/dataset/ugz_meteodaten_stundenmittelwerte/download/ugz_ogd_meteo_h1_2023.csv",
@@ -50,10 +56,17 @@ csv_urls = [
 
 ]
 
-# Json Datei mit Metadaten zu Standorten
+# URL der JSON-Datei mit Metadaten zu den Messstandorten
 json_url = "https://data.stadt-zuerich.ch/dataset/ugz_meteodaten_stundenmittelwerte/download/uzg_ogd_metadaten.json"
 
 def download_file(url, path):
+    """
+    Funktion zum Herunterladen einer Datei von einer URL.
+
+    Parameter:
+    url (str): URL der herunterzuladenden Datei.
+    path (str): Lokaler Speicherpfad für die Datei.
+    """
     response = requests.get(url)
     if response.status_code == 200:
         with open(path, 'wb') as f:
@@ -64,6 +77,15 @@ def download_file(url, path):
 
 
 def split_adresse(adresse):
+    """
+    Hilfsfunktion zur Trennung einer Adresse in Straße und Hausnummer.
+
+    Parameter:
+    adresse (str): Adresse, die getrennt werden soll.
+
+    Rückgabe:
+    (str, str): Straße und Hausnummer.
+    """
     # Teile die Adresse am Komma
     vorderer_teil = adresse.split(',')[0]
     # Versuche, die Straße und die Hausnummer zu trennen
@@ -76,6 +98,15 @@ def split_adresse(adresse):
     return strasse, hnr
 
 def load_standorte_from_json(json_file_path):
+    """
+    Lädt Standortinformationen aus einer JSON-Datei.
+
+    Parameter:
+    json_file_path (str): Pfad zur JSON-Datei.
+
+    Rückgabe:
+    dict: Ein Dictionary, das Standortinformationen enthält.
+    """
     with open(json_file_path, 'r') as file:
         data = json.load(file)
     
@@ -101,6 +132,14 @@ def load_standorte_from_json(json_file_path):
 
 
 def process_csv(url, standorte_dict):
+    """
+    Verarbeitet eine einzelne CSV-Datei mit Umweltdaten, indem die Daten heruntergeladen, in die Datenbank geladen und
+    die temporäre Datei gelöscht wird.
+
+    Parameter:
+    url (str): URL der CSV-Datei.
+    standorte_dict (dict): Dictionary mit Standortinformationen.
+    """
     temp_csv_path = os.path.join(temp_dir, os.path.basename(url))
     download_file(url, temp_csv_path)
 
@@ -152,6 +191,9 @@ def process_csv(url, standorte_dict):
     os.remove(temp_csv_path)
 
 def load_and_process_csv_files():
+    """
+    Hauptfunktion zum Herunterladen, Verarbeiten und Speichern aller Umweltdaten.
+    """
     temp_json_path = os.path.join(temp_dir, "metadaten.json")
     download_file(json_url, temp_json_path)
 
