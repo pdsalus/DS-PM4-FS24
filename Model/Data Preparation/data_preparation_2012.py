@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Prepair data for model (Years 2018-2023, da Ferientage nur bis 2018)
+Prepair data for model (Years 2012-2023)
 
-Created on Sun Apr  7 00:34:03 2024
 
-@author: larsschneckenburger
+Dieses Skript bereitet Daten für die Modellierung vor. Es extrahiert Verkehrszählungs- und Umweltdaten aus einer SQLite-Datenbank,
+führt eine Vorverarbeitung durch, indem es numerische IDs, Zeitattribute und Umweltparameter hinzufügt, und speichert die
+aufbereiteten Daten in einer HDF5-Datei für schnellen Zugriff und Analyse.
 """
 
 import sqlite3
@@ -35,7 +36,6 @@ verkehrszählung_df = pd.read_sql_query(query, conn)
 verkehrszählung_df['MSIDNumerisch'] = verkehrszählung_df['MSID'].str.extract('(\d{3})M(\d{3})')[0] + verkehrszählung_df['MSID'].str.extract('(\d{3})M(\d{3})')[1]
 
 # Wochentag, Stunde und Kalenderwoche hinzufügen
-# Stelle sicher, dass 'MessungDatum' und 'MessungZeit' korrekt als datetime und time Objekte konvertiert sind
 verkehrszählung_df['MessungDatum'] = pd.to_datetime(verkehrszählung_df['MessungDatum'])
 verkehrszählung_df['MessungZeit'] = pd.to_datetime(verkehrszählung_df['MessungZeit'], format='%H:%M:%S').dt.time
 

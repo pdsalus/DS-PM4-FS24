@@ -3,19 +3,16 @@
 """
 Prepair data for model (Years 2018-2023, da Ferientage nur bis 2018)
 
-Created on Sun Apr  7 00:34:03 2024
 
-@author: larsschneckenburger
+Dieses Skript bereitet Daten für die Modellierung vor. Es extrahiert und verarbeitet Verkehrszählungsdaten,
+Umweltdaten und Informationen zu Ferientagen für die Jahre 2018 bis 2023 aus einer SQLite-Datenbank.
+Die aufbereiteten Daten werden für spätere Analysezwecke in einer HDF5-Datei gespeichert.
 """
 
 import sqlite3
 import os
 import pandas as pd
 import numpy as np
-
-# TODO
-# Bei Feiertagen ist das Enddatum immer der nächste Tag, zb für 1 August ist
-# Startdatum 01.08 und Enddatum 02.8
 
 # Basispfad zum Repository
 repo_base_path = "/Users/larsschneckenburger/GitHub/Repository/DS-PM4-FS24"
